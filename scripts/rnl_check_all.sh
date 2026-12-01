@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 RNL_BIN="${RNL_BIN:-rnl}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${1:-$ROOT/build/rnl}"
 
 mkdir -p "$OUT/solved" "$OUT/svg"
 mapfile -t files < <(find "$ROOT/topologies" "$ROOT/compensation" "$ROOT/cmfb" -type f -path "*/schematics/*.sp" | sort)
-
 if [ "${#files[@]}" -eq 0 ]; then
   echo "No RNL schematic files found." >&2
   exit 1
@@ -27,4 +25,7 @@ for file in "${files[@]}"; do
 done
 
 find "$OUT/svg" -type f -name '*.svg' -size -200c -delete
-echo "RNL check/solve/render complete. SVG output: $OUT/svg"
+"$ROOT/scripts/rnl_publish_svgs.sh" "$OUT/svg" "$ROOT/schematics/rendered"
+echo "RNL check/solve/render complete."
+echo "Raw SVG output: $OUT/svg"
+echo "Published SVG output: $ROOT/schematics/rendered"

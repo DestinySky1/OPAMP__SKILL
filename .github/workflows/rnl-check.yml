@@ -5,12 +5,17 @@ on:
     paths:
       - "**/*.sp"
       - ".github/workflows/rnl-check.yml"
+      - "scripts/rnl_publish_svgs.sh"
   push:
     branches: [main]
     paths:
       - "**/*.sp"
       - ".github/workflows/rnl-check.yml"
+      - "scripts/rnl_publish_svgs.sh"
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   rnl-check-and-render:
@@ -67,8 +72,6 @@ jobs:
             "$RNL_BIN" render "$solved" -o "$svgdir"
             echo "::endgroup::"
           done
-          # RNL renders an empty SVG for the empty file-level container as well as
-          # the populated subcircuit drawing. Keep only populated circuit drawings.
           find build/rnl-svg -type f -name '*.svg' -size -200c -delete
           svg_count="$(find build/rnl-svg -type f -name '*.svg' | wc -l)"
           if [ "$svg_count" -lt "${#files[@]}" ]; then
@@ -76,9 +79,30 @@ jobs:
             exit 1
           fi
 
+      - name: Publish SVGs to stable repository paths
+        shell: bash
+        run: ./scripts/rnl_publish_svgs.sh build/rnl-svg schematics/rendered
+
+      - name: Commit generated SVGs on main
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schematics/rendered
+          if git diff --cached --quiet; then
+            echo "Committed SVGs are already up to date."
+          else
+            git commit -m "Add generated RNL schematic SVGs"
+            git push origin HEAD:main
+          fi
+
       - name: Upload rendered schematics
         uses: actions/upload-artifact@v4
         with:
           name: opamp-rnl-schematics
-          path: build/rnl-svg/
+          path: |
+            build/rnl-svg/
+            schematics/rendered/
           if-no-files-found: error
