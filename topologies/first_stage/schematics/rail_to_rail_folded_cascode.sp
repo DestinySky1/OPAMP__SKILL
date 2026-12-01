@@ -1,0 +1,52 @@
+* Rail-to-rail input folded-cascode current-summing core.
+* Parallel NMOS and PMOS differential pairs share VINP/VINN.
+* The NMOS pair current is folded upward through PMOS devices M8P/M9P.
+* The PMOS pair current is folded downward through NMOS devices M8N/M9N.
+* Both folded signal currents meet at OUTP/OUTN and are sunk by cascoded NMOS loads.
+* VBias_NTail and VBias_PTail are supplied by an external VCM-dependent gm-control network.
+* The bias-current balance must satisfy I_sink ~= I_fold,N + I_tail,P/2 at quiescence.
+* Reference topology only: W/L values are drawing placeholders, not a PDK design.
+* @RNL(type="header") { @VERSION("0.4"); @USE-PACKAGE(name="rnl-std-all", version="0.4");}
+.model nch nmos level=1
+.model pch pmos level=1
+.subckt rail_to_rail_folded_cascode vinp vinn outp outn vdd vss vbias_ntail vbias_ptail vbias_nfold vbias_pfold vbias_ncas vbias_sink vbias_npcs
+* NMOS input pair and its PMOS folding-current sources.
+M1N n1 vinp ntail vss nch W=2u L=1u
+M2N n2 vinn ntail vss nch W=2u L=1u
+M5N ntail vbias_ntail vss vss nch W=4u L=1u
+M3P n1 vbias_npcs vdd vdd pch W=4u L=1u
+M4P n2 vbias_npcs vdd vdd pch W=4u L=1u
+M8P outp vbias_pfold n1 vdd pch W=2u L=1u
+M9P outn vbias_pfold n2 vdd pch W=2u L=1u
+* PMOS input pair and its NMOS folding devices.
+M1P p1 vinp ptail vdd pch W=2u L=1u
+M2P p2 vinn ptail vdd pch W=2u L=1u
+M5P ptail vbias_ptail vdd vdd pch W=4u L=1u
+M8N p1 vbias_nfold outp vss nch W=2u L=1u
+M9N p2 vbias_nfold outn vss nch W=2u L=1u
+* Shared cascoded output-current sinks.
+M10N outp vbias_ncas s1 vss nch W=2u L=1u
+M11N outn vbias_ncas s2 vss nch W=2u L=1u
+M12N s1 vbias_sink vss vss nch W=4u L=1u
+M13N s2 vbias_sink vss vss nch W=4u L=1u
+* @RNL {
+*   &vdd @ADD-TO $SUPPLY_NET_SET;
+*   &vss @ADD-TO $GROUND_NET_SET;
+*   &vbias_ntail @ADD-TO $BIAS_NET_SET;
+*   &vbias_ptail @ADD-TO $BIAS_NET_SET;
+*   &vbias_nfold @ADD-TO $BIAS_NET_SET;
+*   &vbias_pfold @ADD-TO $BIAS_NET_SET;
+*   &vbias_ncas @ADD-TO $BIAS_NET_SET;
+*   &vbias_sink @ADD-TO $BIAS_NET_SET;
+*   &vbias_npcs @ADD-TO $BIAS_NET_SET;
+*   %npair = #M1N(left) #M2N(right) #M5N(tail) @AS $DIFFERENTIAL_PAIR_N;
+*   %ppair = #M1P(left) #M2P(right) #M5P(tail) @AS $DIFFERENTIAL_PAIR_P;
+*   %left_sink = {#M10N #M12N} @AS $BRANCH;
+*   %right_sink = {#M11N #M13N} @AS $BRANCH;
+*   {%npair %ppair %left_sink %right_sink} @GROUP;
+*   %nets = # @SELECT-NET;
+*   %nets @ROUTE-NET;
+*   $PORT_LIST @ATTACH;
+* }
+.ends rail_to_rail_folded_cascode
+.end
