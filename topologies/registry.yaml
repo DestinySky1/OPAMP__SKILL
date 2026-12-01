@@ -4,6 +4,8 @@ topologies:
     telescopic:
       file: topologies/first_stage/telescopic.md
       schematic: topologies/first_stage/schematics/telescopic_ota.sp
+      schematic_svg: topologies/first_stage/schematics/telescopic_ota.svg
+      rendered_svg: schematics/rendered/first_stage/telescopic_ota.svg
       status: reference-case
       maturity: method
       tags: [high-gain, low-headroom, cascode]
@@ -12,6 +14,9 @@ topologies:
       schematics:
         - topologies/first_stage/schematics/folded_cascode_nmos_input.sp
         - topologies/first_stage/schematics/rail_to_rail_folded_cascode.sp
+      rendered_svgs:
+        - schematics/rendered/first_stage/folded_cascode_nmos.svg
+        - schematics/rendered/first_stage/rail_to_rail_folded_cascode.svg
       status: design-method
       maturity: method
       tags: [rail-to-rail-input, complementary-input-pairs, constant-gm, cascode]
@@ -19,6 +24,8 @@ topologies:
     common_source:
       file: topologies/second_stage/common_source.md
       schematic: topologies/second_stage/schematics/common_source_diff.sp
+      schematic_svg: topologies/second_stage/schematics/common_source_diff.svg
+      rendered_svg: schematics/rendered/second_stage/common_source.svg
       status: reference-case
       maturity: method
       tags: [voltage-gain, two-stage-ota]
@@ -28,12 +35,18 @@ topologies:
         - topologies/second_stage/schematics/class_ab_common_source.sp
         - topologies/second_stage/schematics/class_ab_source_follower.sp
         - topologies/second_stage/schematics/class_ab_replica_branch.sp
+      rendered_svgs:
+        - schematics/rendered/second_stage/class_ab_common_source.svg
+        - schematics/rendered/second_stage/class_ab_source_follower.svg
+        - schematics/rendered/second_stage/class_ab_replica_branch.svg
       status: design-method
       maturity: method
       tags: [push-pull, high-output-current, capacitive-load, quiescent-bias]
     source_follower:
       file: topologies/second_stage/source_follower.md
       schematic: topologies/second_stage/schematics/source_follower_buffer.sp
+      schematic_svg: topologies/second_stage/schematics/source_follower_buffer.svg
+      rendered_svg: schematics/rendered/second_stage/source_follower.svg
       status: reference-method
       maturity: method
       tags: [buffer, low-output-resistance, near-unity-gain]
@@ -41,13 +54,19 @@ compensation:
   miller:
     file: compensation/miller.md
     schematic: compensation/schematics/miller_rc_diff.sp
+    schematic_svg: compensation/schematics/miller_rc_diff.svg
+    rendered_svg: schematics/rendered/compensation/miller_rc_diff.svg
     status: reference-method
 cmfb:
   continuous_time:
     file: cmfb/continuous_time.md
     schematic: cmfb/schematics/continuous_time_cmfb.sp
+    schematic_svg: cmfb/schematics/continuous_time_cmfb.svg
+    rendered_svg: schematics/rendered/cmfb/continuous_time_cmfb.svg
     status: method
   switched_capacitor:
     file: cmfb/switched_capacitor.md
     schematic: cmfb/schematics/switched_capacitor_cmfb.sp
+    schematic_svg: cmfb/schematics/switched_capacitor_cmfb.svg
+    rendered_svg: schematics/rendered/cmfb/switched_capacitor_cmfb.svg
     status: method

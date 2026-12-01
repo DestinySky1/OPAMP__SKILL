@@ -249,3 +249,9 @@ I_D=\frac{g_m}{g_m/I_D},\qquad W=\frac{I_D}{I_D/W}
 - Silveira et al., IEEE JSSC 1996, gm/Id methodology: https://doi.org/10.1109/4.535416
 - Ahmadi et al., ISLPED 2003, rail-to-rail constant-gm input: https://www.cecs.uci.edu/~papers/compendium94-03/papers/2003/islped03/pdffiles/14_5.pdf
 - Choi et al., Electronics 2023, folded-cascode OTA tutorial: https://doi.org/10.3390/electronics12183833
+
+## SVG previews
+
+![NMOS-input Folded Cascode schematic](schematics/folded_cascode_nmos_input.svg)
+
+![Rail-to-Rail Folded Cascode schematic](schematics/rail_to_rail_folded_cascode.svg)
