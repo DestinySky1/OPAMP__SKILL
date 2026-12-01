@@ -9,7 +9,7 @@
 - RNL 注释定义符号、布局、器件结构和导线；
 - RNL Viewer 可交互查看原理图；
 - RNL core 0.6.3 执行 check、solve、render；
-- 生成的 SVG 原理图作为正式文件提交到 各模块自己的 `schematics/` 目录，不是仅保存在 CI Artifact；
+- 生成的 SVG 原理图作为正式文件提交到各模块自己的 `schematics/` 目录，不是仅保存在 CI Artifact；
 - GitHub Actions 在 main 分支更新原理图后自动刷新并提交 SVG 到对应源文件目录，同时保留 Artifact 下载。
 
 原理图索引、SVG 预览和在线 Viewer 链接见 [schematics/README.md](schematics/README.md)，RNL 使用规范见 [references/rnl.md](references/rnl.md)。
