@@ -1,215 +1,205 @@
 # Topology — Class-AB Second Stage
 
-Status: design-method module. It defines the analysis contract and design workflow; it does not claim that one transistor-level Class-AB circuit is universal.
+Status: design-method module. It defines the analysis contract and workflow; it does not claim one universal transistor-level Class-AB circuit.
 
-## 1. Why use Class-AB?
+## 1. Purpose and topology family
 
-A Class-AB output stage can provide low quiescent current with substantially larger transient source/sink current than its quiescent current. It is useful when a two-stage OTA must drive a significant capacitive load or meet demanding slew-rate requirements without biasing the output devices at the full peak current continuously.
+Class-AB can provide low quiescent current with larger transient source/sink current. Costs include bias/driver complexity, crossover distortion risk, internal poles and more complex stability.
 
-The cost is additional bias/driver complexity, nonlinear large-signal behavior, potential crossover distortion, extra internal nodes and more complicated stability analysis.
+Select the actual family before sizing:
 
-## 2. Choose the actual Class-AB family first
+### A. Complementary common-source push-pull
+- PMOS pull-up and NMOS pull-down drains join at the output.
+- Gates are driven by a bias/driver network that establishes quiescent overlap.
+- Can provide voltage gain and large source/sink current.
+- Bias equations and small-signal gain depend on the actual gate driver and local feedback.
 
-At least two common families must be distinguished:
+### B. Complementary source-follower push-pull
+- Output devices operate as complementary followers around the output.
+- Typically provides low output resistance and near-unity voltage gain.
+- Primarily a buffer; do not apply common-source gain equations to it.
 
-### A. Complementary common-source push-pull stage
-- PMOS pull-up device: source toward VDD, drain at output.
-- NMOS pull-down device: source toward VSS, drain at output.
-- The two gates are driven by a bias/driver network that establishes a small quiescent conduction overlap.
-- The output node is the joined drain node.
-- This family can provide voltage gain and large source/sink current, but gate drive and bias control are topology-dependent.
+Other variants (adaptive bias, local feedback, flipped-voltage-follower, super-Class-AB) require their own topology-specific derivation. Do not mix their bias equations.
 
-### B. Complementary source-follower push-pull buffer
-- PMOS and NMOS output devices form a push-pull follower around the output node.
-- Gate voltages are level-shifted/driven to establish Class-AB quiescent current.
-- Voltage gain is usually near unity for a simple follower, while output resistance can be low.
-- It is primarily a buffer/driver; do not assume it provides the same voltage gain as a common-source stage.
+## 2. Required schematic definition
 
-Other Class-AB schemes (local-feedback, adaptive-bias, flipped-voltage-follower, super-class-AB, etc.) require their own submodule and derivation.
+Document transistor polarity, source/drain orientation, body connections, output node, driver, level shifter, bias generator, local feedback, CMFB actuator, first-stage interface and load. A block diagram alone is insufficient for final sizing.
 
-**Do not mix the gain equations or bias equations of these families.** The user must provide a schematic or approve a specific family before transistor sizing begins.
+## 3. Quiescent point and bias
 
-## 3. Required topology definition
+At zero differential input, determine:
+- (I_{Q,p}), (I_{Q,n}) and total supply current;
+- output common-mode;
+- whether both output devices conduct;
+- VDS/VSD headroom;
+- bias sensitivity to process, temperature and mismatch.
 
-For the selected implementation, document:
-- output PMOS/NMOS devices and their source/drain orientation;
-- gate-driver and level-shift devices;
-- AB bias generator;
-- local feedback paths, if any;
-- first-stage interface;
-- output load and CMFB actuator;
-- internal high-impedance nodes.
+For a simplified complementary common-source pair:
 
-A generic block diagram is not enough for final device sizing.
+[
+V_{GN}\approx V_{SS}+V_{GS,n}(I_Q)
+]
 
-## 4. Quiescent operating point
+[
+V_{GP}\approx V_{DD}-V_{SG,p}(I_Q)
+]
 
-At the quiescent output voltage and zero differential input:
-- determine PMOS and NMOS quiescent currents;
-- determine whether both output devices conduct;
-- calculate total quiescent supply current;
-- verify no unintended shoot-through or cutoff;
-- check device VDS/VSD headroom;
-- check bias sensitivity to mismatch, temperature and process.
+[
+V_{GP}-V_{GN}\approx V_{DD}-V_{SS}-V_{SG,p}-V_{GS,n}
+]
 
-For a complementary common-source pair, define signed output current and solve the DC operating point from the actual device model. Do not use a universal Vbias formula: the required gate bias depends on threshold, body effect, topology, current density, source potentials and any level-shift circuitry.
+These are only a simplified KVL illustration. If the implementation has level shifters, source followers, driver stacks or feedback, derive the gate voltages from that actual schematic. There is no universal Class-AB Vbias equation.
 
-The bias design objective is to set a controlled quiescent current and smooth transfer around zero crossing while preserving sufficient peak current.
+Bias options:
+1. Fixed Vbias/diode-connected devices: simple, but potentially PVT-sensitive.
+2. Floating voltage level shifter: sets the gate-to-gate bias while allowing dynamic drive.
+3. Replica branch + error amplifier: regulates replica current and adjusts floating bias to stabilize (I_Q). Match L, current density, VDS/VSB and layout conditions as closely as possible; verify startup and bias-loop stability.
 
-## 5. Small-signal model and effective transconductance
+First-order replica scaling, only under matched operating conditions:
 
-Define the signed output current according to the chosen circuit, for example:
-\[
+[
+I_{Q,main}\approx\frac{(W/L)_{main}}{(W/L)_{rep}}I_{Q,rep}
+]
+
+## 4. Effective transconductance and gain
+
+Define the signed output current consistently, e.g.:
+
+[
 i_{out}=i_p-i_n
-\]
+]
 
-The stage effective transconductance is:
-\[
-\boxed{G_{m,AB}=\left.\frac{\partial i_{out}}{\partial v_x}\right|_{Q}}
-\]
+The effective stage transconductance at quiescent point Q is:
 
-where vx is the actual input variable presented to the AB driver and Q is the quiescent operating point.
+[
+G_{m,AB}=\left.\frac{\partial i_{out}}{\partial v_x}\right|_Q
+]
 
-For a gate-driver network:
-\[
+where (v_x) is the actual signal input to the AB driver. For a gate-driver network:
+
+[
 G_{m,AB}=
 \frac{\partial i_p}{\partial v_{gp}}\frac{\partial v_{gp}}{\partial v_x}
 -
 \frac{\partial i_n}{\partial v_{gn}}\frac{\partial v_{gn}}{\partial v_x}
-\]
-with current signs defined consistently. The derivatives and signs must be evaluated from the selected schematic.
+]
 
-Only for a simple complementary common-source implementation with suitable same-direction incremental contributions may the magnitude be approximated as a weighted sum of PMOS/NMOS gm terms. Do not assume it is always gm,p + gm,n.
+Signs must follow the selected current convention. Only for a suitable complementary common-source topology may the magnitude be approximated by a weighted sum of device gm terms. Do not assume (g_{m,p}+g_{m,n}) universally.
 
-For a voltage-gain common-source output stage:
-\[
+For a voltage-gain common-source stage:
+
+[
 A_{v2}\approx G_{m,AB}R_{out,2}
-\]
-where Rout,2 is derived from the actual small-signal circuit and may include both output devices, local feedback, load and driver loading.
+]
 
-For a source-follower Class-AB buffer, use its follower small-signal model; the common-source gain formula above does not apply.
+Derive (R_{out,2}) from the complete small-signal network. For a source follower, use the follower model instead.
 
-## 6. gm/Id design procedure
+## 5. gm/Id sizing
 
-For each output device and driver device:
-1. Choose L from gain, output resistance, fT and reliability constraints.
-2. Set a target quiescent current consistent with power budget.
-3. Select gm/Id from PDK curves at the actual VDS/VSD.
-4. Determine gm and W using PDK ID/W data.
-5. Extract actual gm, gds, Cgg, Cgd and junction capacitance.
-6. Recalculate Gm,AB from the complete small-signal model.
-7. Repeat at relevant output common-mode and bias corners.
+For every output and driver device:
+1. Choose L from gain, output resistance, speed and reliability.
+2. Set quiescent current from power and crossover requirements.
+3. Select gm/Id from target PDK tables at actual VDS/VSD and VSB.
+4. Use PDK ID/W to calculate W.
+5. Extract gm, gds, Cgg, Cgd and junction capacitance.
+6. Recalculate (G_{m,AB}) from the full circuit.
+7. Check peak current, output swing, SOA, current density and EM.
 
-Do not size output devices only from quiescent current. Also check peak source/sink current, safe operating area, current density, electromigration constraints and output transition behavior.
+[
+I_D=\frac{g_m}{g_m/I_D},\qquad W=\frac{I_D}{I_D/W}
+]
 
-## 7. Large-signal source/sink capability
+Long-channel square-law equations may be used for intuition only, not final sizing.
 
-Define the maximum usable source and sink current from transient operating points:
-\[
-SR_+\approx\frac{I_{source,max}}{C_{eff}}
-\]
-\[
-SR_-\approx\frac{I_{sink,max}}{C_{eff}}
-\]
+## 6. Output-current and slew budget
 
-Use the actual effective capacitance at the output and any relevant internal compensation node. Include the possibility that the first stage or Miller capacitor, rather than the output devices, limits the slew rate.
+For a sinusoidal output (v_o=V_{pk}\sin(\omega t)) driving parallel (R_L,C_L):
 
-Check:
-- positive and negative slew rate separately;
-- output current versus output voltage;
-- current limiting at output swing extremes;
-- settling from both polarities;
-- load-step response if required.
+[
+I_{load,pk}=V_{pk}\sqrt{(1/R_L)^2+(\omega C_L)^2}
+]
 
-## 8. Class-AB linearity and bias checks
+For a slew-limited capacitive load:
 
-At minimum, verify:
-- quiescent current over PVT and mismatch;
-- crossover region around zero output current;
-- gm continuity around the quiescent point;
-- THD/IMD if linearity is specified;
-- output current asymmetry;
-- transient overshoot and ringing;
-- bias-generator stability and startup.
+[
+I_{C,pk}=C_L\cdot SR
+]
 
-Class-AB does not automatically imply low distortion. Poor biasing can produce a dead zone, excessive overlap current or strong nonlinear gm variation.
+Add the worst-case resistive load current for the relevant output voltage. Calculate source and sink paths separately.
 
-## 9. Compensation and stability
+[
+SR_{out,+}\approx\frac{I_{source,max}}{C_{eff}},\qquad
+SR_{out,-}\approx\frac{I_{sink,max}}{C_{eff}}
+]
 
-The AB driver can introduce internal poles and zeros. The output stage may also have different effective transconductance and output impedance across signal levels.
+Do not claim Class-AB automatically improves total op-amp SR. In a Miller-compensated two-stage amplifier, the first stage may still limit:
 
-Therefore:
-1. Draw the complete small-signal model including AB driver and bias nodes.
-2. Identify every high-impedance internal node.
-3. Derive the transfer function or use simulator pole-zero analysis.
-4. Determine whether Miller compensation is appropriate.
-5. If using a Miller capacitor, derive its zero from the actual AB-stage transfer path; do not blindly substitute Gm,AB into a common-source RHP-zero formula.
-6. Run differential STB at quiescent and relevant large-signal operating points where the simulator/testbench supports it.
-7. Sweep output load, output common-mode, bias current and PVT.
+[
+SR_{int,+/-}\approx\frac{I_{1,max,+/-}}{C_C}
+]
 
-## 10. CMFB interaction
+The system is limited by the weakest actual current path.
 
-In a fully differential Class-AB stage, CMFB may control:
-- output-stage common-mode bias;
-- AB driver common-mode;
-- a dedicated current-source/bias branch;
-- a preceding stage that indirectly sets output common-mode.
+## 7. Compensation and stability
 
-Select the actuator from the actual schematic. Ensure the CMFB control does not unintentionally collapse the AB quiescent bias or create excessive common-mode-to-differential conversion.
+The AB driver can introduce internal poles/zeros. Output-stage (G_m) and Rout can vary with bias and signal level.
 
-Analyze CMFB separately from the differential loop.
+1. Build the full small-signal model including driver and bias nodes.
+2. Identify all high-impedance nodes.
+3. Derive transfer function/zeros for the chosen topology.
+4. Do not blindly apply the common-source Miller RHP-zero formula to a source-follower or locally-feedback Class-AB stage.
+5. Run differential STB at quiescent and relevant operating points.
+6. Sweep load, output common-mode, bias current and PVT.
 
-## 11. Simulation checklist
+For fully differential circuits, analyze CMFB independently. Ensure CMFB does not collapse AB quiescent bias or convert common-mode disturbance into differential error.
+
+## 8. Simulation plan
 
 ### DC
-- Vop/Von and output common-mode;
-- quiescent PMOS/NMOS currents per output;
-- AB bias voltages;
-- operating region and voltage headroom;
-- total quiescent power.
+- Output common-mode and static operating point;
+- PMOS/NMOS quiescent currents;
+- bias voltages and total power;
+- device region and voltage headroom.
 
 ### AC
-- stage effective Gm and gain;
-- output resistance;
-- poles and zeros;
-- loading from gate-driver and bias networks.
+- (G_{m,AB}), stage gain and output resistance;
+- internal poles/zeros and driver loading.
 
 ### STB
-- differential loop stability;
-- CMFB loop stability;
+- Differential loop;
+- CMFB loop;
+- replica-bias loop;
 - load and PVT sensitivity.
 
 ### Transient
-- positive and negative slew rate;
-- large-signal settling;
+- Positive/negative slew;
 - source/sink peak current;
-- crossover behavior;
+- large-signal settling and overshoot;
+- crossover region around zero;
 - output common-mode recovery.
 
-### Noise and linearity
-- output noise contribution;
-- THD/IMD if specified;
-- bias circuit noise coupling.
+### Noise/linearity
+- Bias network noise coupling;
+- THD/IMD under specified amplitude, frequency and load;
+- mismatch effects on crossover and quiescent current.
 
-## 12. Design acceptance
+## 9. Failure diagnosis
 
-Do not mark the Class-AB module as validated until:
-- the exact transistor-level topology is documented;
-- the DC quiescent point is stable over specified PVT/mismatch;
-- Gm,AB and Rout are extracted from the actual circuit;
-- both source and sink current requirements pass;
-- differential and CMFB stability pass;
-- settling, noise, swing and linearity pass the declared specification.
+| Symptom | Likely cause | First action |
+|---|---|---|
+| (I_Q) too high/low | Incorrect gate bias or replica scaling | Sweep bias and verify replica conditions |
+| PVT drift | Fixed Vbias or mismatched replica VDS | Use static replica feedback; improve matching |
+| Crossover distortion | Insufficient overlap or discontinuous driver | Tune (I_Q), level shift and driver transfer |
+| Source/sink asymmetry | PMOS/NMOS strength or headroom mismatch | Optimize devices and drive paths separately |
+| SR low | Output current or first-stage compensation current limited | Check (C_L SR) and (I_1/C_C) independently |
+| PM low | Output pole, internal driver pole, bias/CMFB coupling | Re-derive model; tune compensation and loop bandwidth |
 
-## 13. Required outputs
+## 10. Acceptance
 
-Produce:
-- topology schematic and device map;
-- quiescent bias table;
-- gm/Id and W/L table;
-- Gm,AB derivation;
-- output resistance and gain derivation;
-- source/sink current and slew calculations;
-- compensation and CMFB analysis;
-- DC/AC/STB/transient/noise/linearity results;
-- iteration log and remaining risks.
+Do not mark validated until exact topology, DC bias, PDK sizing, (G_{m,AB})/Rout extraction, source/sink current, swing, THD, differential stability, CMFB stability, bias-loop stability and PVT are evidenced.
+
+## 11. References
+
+- Pereira-Rial et al., ICECS 2020, robust Class-AB output stage: https://doi.org/10.1109/ICECS49266.2020.9294975
+- Design of Two-Stage Class AB CMOS Buffers, ETRI Journal 2011: https://doi.org/10.4218/etrij.11.0110.0465
+- Carrillo et al., rail-to-rail constant-gm opamp, 2004: https://doi.org/10.1016/j.vlsi.2003.09.003
