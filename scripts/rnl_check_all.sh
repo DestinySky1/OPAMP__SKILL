@@ -17,15 +17,16 @@ for file in "${files[@]}"; do
   subdir="$(dirname "$rel")"
   mkdir -p "$OUT/solved/$subdir" "$OUT/svg/$subdir"
   "$RNL_BIN" check "$file"
-  "$RNL_BIN" solve "$file" -o "$OUT/solved/$subdir" --solver-config 'limit="time",seconds=30'
-  solved="$OUT/solved/$subdir/$name"
+  solved_dir="$OUT/solved/$subdir"
+  "$RNL_BIN" solve "$file" -o "$solved_dir" --solver-config 'limit="time",seconds=30'
+  solved="$solved_dir/$name"
   test -f "$solved"
   "$RNL_BIN" check "$solved"
   "$RNL_BIN" render "$solved" -o "$OUT/svg/$subdir"
 done
 
 find "$OUT/svg" -type f -name '*.svg' -size -200c -delete
-"$ROOT/scripts/rnl_publish_svgs.sh" "$OUT/svg" "$ROOT/schematics/rendered"
+"$ROOT/scripts/rnl_publish_svgs.sh" "$OUT/svg" "$ROOT"
 echo "RNL check/solve/render complete."
 echo "Raw SVG output: $OUT/svg"
-echo "Published SVG output: $ROOT/schematics/rendered"
+echo "Published SVG sidecars beside their RNL/SPICE sources."
