@@ -103,7 +103,7 @@ jobs:
           ./scripts/rnl_publish_svgs.sh build/rnl-svg .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -A -- schematics/rendered topologies/first_stage/schematics topologies/second_stage/schematics compensation/schematics cmfb/schematics
           if git diff --cached --quiet; then
             echo "Committed SVGs are already up to date."
           else
