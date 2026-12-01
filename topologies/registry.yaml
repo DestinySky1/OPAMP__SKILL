@@ -3,33 +3,51 @@ topologies:
   first_stage:
     telescopic:
       file: topologies/first_stage/telescopic.md
+      schematic: topologies/first_stage/schematics/telescopic_ota.sp
       status: reference-case
       maturity: method
       tags: [high-gain, low-headroom, cascode]
     folded_cascode:
       file: topologies/first_stage/folded_cascode.md
+      schematics:
+        - topologies/first_stage/schematics/folded_cascode_nmos_input.sp
+        - topologies/first_stage/schematics/rail_to_rail_folded_cascode.sp
       status: design-method
       maturity: method
       tags: [rail-to-rail-input, complementary-input-pairs, constant-gm, cascode]
   second_stage:
     common_source:
       file: topologies/second_stage/common_source.md
+      schematic: topologies/second_stage/schematics/common_source_diff.sp
       status: reference-case
       maturity: method
       tags: [voltage-gain, two-stage-ota]
     class_ab:
       file: topologies/second_stage/class_ab.md
+      schematics:
+        - topologies/second_stage/schematics/class_ab_common_source.sp
+        - topologies/second_stage/schematics/class_ab_source_follower.sp
+        - topologies/second_stage/schematics/class_ab_replica_branch.sp
       status: design-method
       maturity: method
       tags: [push-pull, high-output-current, capacitive-load, quiescent-bias]
+    source_follower:
+      file: topologies/second_stage/source_follower.md
+      schematic: topologies/second_stage/schematics/source_follower_buffer.sp
+      status: reference-method
+      maturity: method
+      tags: [buffer, low-output-resistance, near-unity-gain]
 compensation:
   miller:
     file: compensation/miller.md
+    schematic: compensation/schematics/miller_rc_diff.sp
     status: reference-method
 cmfb:
   continuous_time:
     file: cmfb/continuous_time.md
+    schematic: cmfb/schematics/continuous_time_cmfb.sp
     status: method
   switched_capacitor:
     file: cmfb/switched_capacitor.md
+    schematic: cmfb/schematics/switched_capacitor_cmfb.sp
     status: method

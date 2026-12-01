@@ -40,9 +40,9 @@ M13N s2 vbias_sink vss vss nch W=4u L=1u
 *   &vbias_npcs @ADD-TO $BIAS_NET_SET;
 *   %npair = #M1N(left) #M2N(right) #M5N(tail) @AS $DIFFERENTIAL_PAIR_N;
 *   %ppair = #M1P(left) #M2P(right) #M5P(tail) @AS $DIFFERENTIAL_PAIR_P;
-*   %left_fold = {#M3P #M8P #M8N #M10N #M12N} @AS $BRANCH;
-*   %right_fold = {#M4P #M9P #M9N #M11N #M13N} @AS $BRANCH;
-*   {%npair %ppair %left_fold %right_fold} @ORDER("left-to-right");
+*   %left_sink = {#M10N #M12N} @AS $BRANCH;
+*   %right_sink = {#M11N #M13N} @AS $BRANCH;
+*   {%npair %ppair %left_sink %right_sink} @ORDER("left-to-right");
 *   %nets = # @SELECT-NET;
 *   %nets @ROUTE-NET;
 *   $PORT_LIST @ATTACH;
