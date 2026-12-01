@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="345" height="489" viewBox="-109.13 -368.87 344.96 489.34" font-family="Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" style="font-kerning:none;font-variant-ligatures:none;text-spacing-trim:space-all;text-autospace:no-autospace">
+<rect class="backdrop" x="-109.13" y="-368.87" width="344.96" height="489.34" fill="#ffffff"/>
+<g data-id="#VSENSE"><circle cx="84.00" cy="-224.00" r="15.06" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#VSENSE"><path d="M55.92,-244.35 L67.31,-244.35" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#VSENSE"><path d="M61.62,-250.05 L61.62,-238.65" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#VSENSE"><path d="M55.92,-205.28 L67.31,-205.28" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#VSENSE"><path d="M84.00,-239.06 L84.00,-252.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#VSENSE"><path d="M84.00,-208.94 L84.00,-196.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MPR"><path d="M103.94,-144.23 L84.00,-144.23 L84.00,-126.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MPR"><path d="M114.52,-167.43 L114.52,-140.57 L110.45,-140.57 L110.45,-167.43 L114.52,-167.43 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MPR"><path d="M107.20,-171.50 L107.20,-136.50 L103.13,-136.50 L103.13,-171.50 L107.20,-171.50 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MPR"><path d="M112.49,-154.00 L126.00,-154.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MPR"><path d="M90.10,-163.97 L84.00,-163.97 L84.00,-182.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MPR"><path d="M103.13,-163.97 L90.10,-169.67 L90.10,-158.27 L103.13,-163.97 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MNR"><path d="M103.94,-9.77 L84.00,-9.77 L84.00,-28.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MNR"><path d="M114.52,-13.43 L114.52,13.43 L110.45,13.43 L110.45,-13.43 L114.52,-13.43 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MNR"><path d="M107.20,-17.50 L107.20,17.50 L103.13,17.50 L103.13,-17.50 L107.20,-17.50 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MNR"><path d="M112.49,-0.00 L126.00,-0.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MNR"><path d="M105.16,9.77 L84.00,9.77 L84.00,28.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MNR"><path d="M83.19,9.77 L96.21,4.07 L96.21,15.47 L83.19,9.77 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="%g"><path d="M84.00,56.00 L84.00,70.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%g"><path d="M75.05,70.00 L92.95,70.00" fill="none" stroke="#1d1d1f" stroke-width="4.07"/></g>
+<g data-id="%g"><path d="M78.30,78.14 L89.70,78.14" fill="none" stroke="#1d1d1f" stroke-width="4.07"/></g>
+<g data-id="%g"><path d="M80.74,85.47 L87.26,85.47" fill="none" stroke="#1d1d1f" stroke-width="4.07"/></g>
+<g data-id="%s"><path d="M84.00,-280.00 L84.00,-305.90" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%s"><path d="M70.00,-309.23 L98.00,-309.23 L98.00,-304.70 L70.00,-304.70 L70.00,-309.23 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="%io_port_vgp_rep"><circle cx="-9.92" cy="-280.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vgp_rep"><path d="M0.00,-280.00 L-6.45,-280.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vgn_rep"><circle cx="-9.92" cy="-224.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vgn_rep"><path d="M0.00,-224.00 L-6.45,-224.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_repout"><circle cx="-9.92" cy="-98.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_repout"><path d="M0.00,-98.00 L-6.45,-98.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vdd"><circle cx="-9.92" cy="-47.60" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vdd"><path d="M0.00,-47.60 L-6.45,-47.60" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vss"><circle cx="-9.92" cy="-0.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vss"><path d="M0.00,-0.00 L-6.45,-0.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l"><path d="M126.00,-154.00 L140.00,-154.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l"><path d="M126.00,-0.00 L140.00,-0.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="a usage of $JUNCTION"><circle cx="84.00" cy="-98.00" r="5.29" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#VSENSE::name"><g transform="matrix(1.000000000 -0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="105.00" y="-227.50" font-size="14.00" font-weight="bold" textLength="53.84" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">VSENSE</text></g></g>
+<g data-id="#VSENSE::value"><g transform="matrix(1.000000000 -0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="105.00" y="-207.20" font-size="14.00" font-weight="bold" textLength="8.26" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">0</text></g></g>
+<g data-id="#MPR::name"><g transform="matrix(1.000000000 0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="46.17" y="-168.70" font-size="14.00" font-weight="bold" textLength="30.83" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">MPR</text></g></g>
+<g data-id="#MNR::name"><g transform="matrix(1.000000000 0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="45.02" y="-14.70" font-size="14.00" font-weight="bold" textLength="31.98" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">MNR</text></g></g>
+<g data-id="a wire"><path d="M84.00,28.00 L84.00,56.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%s::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="70.95" y="-317.63" font-size="14.00" font-weight="bold" textLength="26.10" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vdd</text></g></g>
+<g data-id="a wire"><path d="M84.00,-252.00 L84.00,-280.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="144.20" y="-147.90" font-size="14.00" font-weight="bold" textLength="56.63" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vgp_rep</text></g></g>
+<g data-id="%l::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="144.20" y="6.10" font-size="14.00" font-weight="bold" textLength="56.59" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vgn_rep</text></g></g>
+<g data-id="%io_port_vgp_rep::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-74.13" y="-273.90" font-size="14.00" font-weight="bold" textLength="56.63" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vgp_rep</text></g></g>
+<g data-id="%io_port_vgn_rep::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-74.09" y="-217.90" font-size="14.00" font-weight="bold" textLength="56.59" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vgn_rep</text></g></g>
+<g data-id="%io_port_repout::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-64.33" y="-91.90" font-size="14.00" font-weight="bold" textLength="46.83" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">repout</text></g></g>
+<g data-id="%io_port_vdd::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-43.60" y="-41.50" font-size="14.00" font-weight="bold" textLength="26.10" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vdd</text></g></g>
+<g data-id="%io_port_vss::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-39.42" y="6.10" font-size="14.00" font-weight="bold" textLength="21.92" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vss</text></g></g>
+<g data-id="a wire"><path d="M0.00,-98.00 L84.00,-98.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="a wire"><path d="M84.00,-28.00 L84.00,-98.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="a wire"><path d="M84.00,-98.00 L84.00,-126.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="a wire"><path d="M84.00,-182.00 L84.00,-196.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+</svg>

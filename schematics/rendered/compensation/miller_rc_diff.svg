@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="334" height="287" viewBox="-253.09 -185.47 333.75 286.94" font-family="Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" style="font-kerning:none;font-variant-ligatures:none;text-spacing-trim:space-all;text-autospace:no-autospace">
+<rect class="backdrop" x="-253.09" y="-185.47" width="333.75" height="286.94" fill="#ffffff"/>
+<g data-id="#CCP"><path d="M-95.27,-88.53 L-72.73,-88.53" fill="none" stroke="#1d1d1f" stroke-width="3.36"/></g>
+<g data-id="#CCP"><path d="M-95.27,-79.47 L-72.73,-79.47" fill="none" stroke="#1d1d1f" stroke-width="3.36"/></g>
+<g data-id="#CCP"><path d="M-84.00,-88.53 L-84.00,-112.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#CCP"><path d="M-84.00,-79.47 L-84.00,-56.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#RZP"><path d="M-84.00,-28.00 L-84.00,-12.21 L-91.52,-8.95 L-77.55,-5.70 L-91.52,-1.63 L-77.02,2.44 L-91.52,6.51 L-77.55,10.58 L-84.00,12.21 L-84.00,28.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#CCN"><path d="M11.27,-88.53 L-11.27,-88.53" fill="none" stroke="#1d1d1f" stroke-width="3.36"/></g>
+<g data-id="#CCN"><path d="M11.27,-79.47 L-11.27,-79.47" fill="none" stroke="#1d1d1f" stroke-width="3.36"/></g>
+<g data-id="#CCN"><path d="M0.00,-88.53 L0.00,-112.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#CCN"><path d="M0.00,-79.47 L0.00,-56.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#RZN"><path d="M0.00,-28.00 L0.00,-12.21 L7.52,-8.95 L-6.45,-5.70 L7.52,-1.63 L-6.98,2.44 L7.52,6.51 L-6.45,10.58 L0.00,12.21 L0.00,28.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_xop"><circle cx="-177.92" cy="-112.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_xop"><path d="M-168.00,-112.00 L-174.45,-112.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_xon"><circle cx="-177.92" cy="-56.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_xon"><path d="M-168.00,-56.00 L-174.45,-56.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_outp"><circle cx="-177.92" cy="-0.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_outp"><path d="M-168.00,-0.00 L-174.45,-0.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_outn"><circle cx="-177.92" cy="56.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_outn"><path d="M-168.00,56.00 L-174.45,56.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l"><path d="M-84.00,-112.00 L-84.00,-126.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l"><path d="M0.00,-112.00 L0.00,-126.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l"><path d="M-84.00,28.00 L-84.00,42.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l"><path d="M0.00,28.00 L0.00,42.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#CCP::name"><g transform="matrix(1.000000000 0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-128.51" y="-87.50" font-size="14.00" font-weight="bold" textLength="27.71" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">CCP</text></g></g>
+<g data-id="#CCP::value"><g transform="matrix(1.000000000 0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-118.08" y="-67.20" font-size="14.00" font-weight="bold" textLength="17.28" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">1p</text></g></g>
+<g data-id="#RZP::name"><g transform="matrix(1.000000000 0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-124.77" y="-3.50" font-size="14.00" font-weight="bold" textLength="27.47" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">RZP</text></g></g>
+<g data-id="#RZP::value"><g transform="matrix(1.000000000 0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-114.02" y="16.80" font-size="14.00" font-weight="bold" textLength="16.72" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">1k</text></g></g>
+<g data-id="#CCN::name"><g transform="matrix(1.000000000 -0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="16.80" y="-87.50" font-size="14.00" font-weight="bold" textLength="28.85" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">CCN</text></g></g>
+<g data-id="#CCN::value"><g transform="matrix(1.000000000 -0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="16.80" y="-67.20" font-size="14.00" font-weight="bold" textLength="17.28" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">1p</text></g></g>
+<g data-id="#RZN::name"><g transform="matrix(1.000000000 -0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="13.30" y="-3.50" font-size="14.00" font-weight="bold" textLength="28.62" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">RZN</text></g></g>
+<g data-id="#RZN::value"><g transform="matrix(1.000000000 -0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="13.30" y="16.80" font-size="14.00" font-weight="bold" textLength="16.72" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">1k</text></g></g>
+<g data-id="%l::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-96.82" y="-134.23" font-size="14.00" font-weight="bold" textLength="25.65" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">xop</text></g></g>
+<g data-id="%l::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-12.80" y="-134.23" font-size="14.00" font-weight="bold" textLength="25.61" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">xon</text></g></g>
+<g data-id="%l::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-100.30" y="62.44" font-size="14.00" font-weight="bold" textLength="32.59" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">outp</text></g></g>
+<g data-id="%l::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-16.28" y="62.44" font-size="14.00" font-weight="bold" textLength="32.55" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">outn</text></g></g>
+<g data-id="%io_port_xop::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-211.15" y="-105.90" font-size="14.00" font-weight="bold" textLength="25.65" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">xop</text></g></g>
+<g data-id="%io_port_xon::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-211.11" y="-49.90" font-size="14.00" font-weight="bold" textLength="25.61" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">xon</text></g></g>
+<g data-id="%io_port_outp::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-218.09" y="6.10" font-size="14.00" font-weight="bold" textLength="32.59" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">outp</text></g></g>
+<g data-id="%io_port_outn::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-218.05" y="62.10" font-size="14.00" font-weight="bold" textLength="32.55" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">outn</text></g></g>
+<g data-id="a wire"><path d="M-84.00,-28.00 L-84.00,-56.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="a wire"><path d="M0.00,-28.00 L0.00,-56.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+</svg>

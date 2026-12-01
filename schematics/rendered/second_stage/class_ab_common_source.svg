@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="283" height="377" viewBox="-78.60 -326.87 283.23 377.34" font-family="Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" style="font-kerning:none;font-variant-ligatures:none;text-spacing-trim:space-all;text-autospace:no-autospace">
+<rect class="backdrop" x="-78.60" y="-326.87" width="283.23" height="377.34" fill="#ffffff"/>
+<g data-id="#MPU"><path d="M103.94,-172.23 L84.00,-172.23 L84.00,-154.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MPU"><path d="M114.52,-195.43 L114.52,-168.57 L110.45,-168.57 L110.45,-195.43 L114.52,-195.43 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MPU"><path d="M107.20,-199.50 L107.20,-164.50 L103.13,-164.50 L103.13,-199.50 L107.20,-199.50 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MPU"><path d="M112.49,-182.00 L126.00,-182.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MPU"><path d="M90.10,-191.97 L84.00,-191.97 L84.00,-210.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MPU"><path d="M103.13,-191.97 L90.10,-197.67 L90.10,-186.27 L103.13,-191.97 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MND"><path d="M103.94,-79.77 L84.00,-79.77 L84.00,-98.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MND"><path d="M114.52,-83.43 L114.52,-56.57 L110.45,-56.57 L110.45,-83.43 L114.52,-83.43 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MND"><path d="M107.20,-87.50 L107.20,-52.50 L103.13,-52.50 L103.13,-87.50 L107.20,-87.50 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MND"><path d="M112.49,-70.00 L126.00,-70.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MND"><path d="M105.16,-60.23 L84.00,-60.23 L84.00,-42.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="#MND"><path d="M83.19,-60.23 L96.21,-65.93 L96.21,-54.53 L83.19,-60.23 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="%g"><path d="M84.00,-14.00 L84.00,-0.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%g"><path d="M75.05,-0.00 L92.95,-0.00" fill="none" stroke="#1d1d1f" stroke-width="4.07"/></g>
+<g data-id="%g"><path d="M78.30,8.14 L89.70,8.14" fill="none" stroke="#1d1d1f" stroke-width="4.07"/></g>
+<g data-id="%g"><path d="M80.74,15.47 L87.26,15.47" fill="none" stroke="#1d1d1f" stroke-width="4.07"/></g>
+<g data-id="%s"><path d="M84.00,-238.00 L84.00,-263.90" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%s"><path d="M70.00,-267.23 L98.00,-267.23 L98.00,-262.70 L70.00,-262.70 L70.00,-267.23 Z" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="%io_port_vgp"><circle cx="-9.92" cy="-238.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vgp"><path d="M0.00,-238.00 L-6.45,-238.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vgn"><circle cx="-9.92" cy="-182.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vgn"><path d="M0.00,-182.00 L-6.45,-182.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_out"><circle cx="-9.92" cy="-126.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_out"><path d="M0.00,-126.00 L-6.45,-126.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vdd"><circle cx="-9.92" cy="-70.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vdd"><path d="M0.00,-70.00 L-6.45,-70.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vss"><circle cx="-9.92" cy="-14.00" r="3.47" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%io_port_vss"><path d="M0.00,-14.00 L-6.45,-14.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l"><path d="M126.00,-182.00 L140.00,-182.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l"><path d="M126.00,-70.00 L140.00,-70.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="a usage of $JUNCTION"><circle cx="84.00" cy="-126.00" r="5.29" fill="#1d1d1f" stroke="none"/></g>
+<g data-id="#MPU::name"><g transform="matrix(1.000000000 0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="45.25" y="-196.70" font-size="14.00" font-weight="bold" textLength="31.75" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">MPU</text></g></g>
+<g data-id="#MND::name"><g transform="matrix(1.000000000 0.000000000 -0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="44.58" y="-84.70" font-size="14.00" font-weight="bold" textLength="32.42" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">MND</text></g></g>
+<g data-id="a wire"><path d="M84.00,-42.00 L84.00,-14.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%s::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="70.95" y="-275.63" font-size="14.00" font-weight="bold" textLength="26.10" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vdd</text></g></g>
+<g data-id="a wire"><path d="M84.00,-210.00 L84.00,-238.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="%l::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="144.20" y="-175.90" font-size="14.00" font-weight="bold" textLength="25.44" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vgp</text></g></g>
+<g data-id="%l::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="144.20" y="-63.90" font-size="14.00" font-weight="bold" textLength="25.40" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vgn</text></g></g>
+<g data-id="%io_port_vgp::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-42.94" y="-231.90" font-size="14.00" font-weight="bold" textLength="25.44" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vgp</text></g></g>
+<g data-id="%io_port_vgn::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-42.90" y="-175.90" font-size="14.00" font-weight="bold" textLength="25.40" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vgn</text></g></g>
+<g data-id="%io_port_out::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-41.08" y="-119.90" font-size="14.00" font-weight="bold" textLength="23.58" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">out</text></g></g>
+<g data-id="%io_port_vdd::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-43.60" y="-63.90" font-size="14.00" font-weight="bold" textLength="26.10" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vdd</text></g></g>
+<g data-id="%io_port_vss::netname"><g transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0.000000000 -0.000000000)"><text x="-39.42" y="-7.90" font-size="14.00" font-weight="bold" textLength="21.92" lengthAdjust="spacingAndGlyphs" fill="#1d1d1f" xml:space="preserve">vss</text></g></g>
+<g data-id="a wire"><path d="M0.00,-126.00 L84.00,-126.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="a wire"><path d="M84.00,-98.00 L84.00,-126.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+<g data-id="a wire"><path d="M84.00,-126.00 L84.00,-154.00" fill="none" stroke="#1d1d1f" stroke-width="2.24"/></g>
+</svg>
