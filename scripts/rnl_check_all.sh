@@ -13,9 +13,12 @@ if [ "${#files[@]}" -eq 0 ]; then
   exit 1
 fi
 
+find "$ROOT/topologies" "$ROOT/compensation" "$ROOT/cmfb" -type f -path "*/schematics/*.svg" -delete
+
 for file in "${files[@]}"; do
   rel="${file#$ROOT/}"
   name="$(basename "$file")"
+  stem="${name%.sp}"
   subdir="$(dirname "$rel")"
   mkdir -p "$OUT/solved/$subdir" "$OUT/svg/$subdir"
   "$RNL_BIN" check "$file"
@@ -24,7 +27,21 @@ for file in "${files[@]}"; do
   test -f "$solved"
   "$RNL_BIN" check "$solved"
   "$RNL_BIN" render "$solved" -o "$OUT/svg/$subdir"
+  find "$OUT/svg/$subdir" -maxdepth 1 -type f -name '*.svg' -size -200c -delete
+  mapfile -t rendered < <(find "$OUT/svg/$subdir" -maxdepth 1 -type f -name "$stem.*.svg" -size +200c | sort)
+  if [ "${#rendered[@]}" -ne 1 ]; then
+    echo "Expected exactly one populated SVG for $file; found ${#rendered[@]}." >&2
+    exit 1
+  fi
+  cp "${rendered[0]}" "$ROOT/$subdir/$stem.svg"
 done
 
-find "$OUT/svg" -type f -name '*.svg' -size -200c -delete
-echo "RNL check/solve/render complete. SVG output: $OUT/svg"
+svg_count="$(find "$ROOT/topologies" "$ROOT/compensation" "$ROOT/cmfb" -type f -path "*/schematics/*.svg" | wc -l)"
+if [ "$svg_count" -ne "${#files[@]}" ]; then
+  echo "Expected ${#files[@]} committed SVG sidecars; found $svg_count." >&2
+  exit 1
+fi
+
+echo "RNL check/solve/render complete."
+echo "SVG sidecars are written beside their SPICE/RNL sources."
+echo "Build outputs: $OUT"

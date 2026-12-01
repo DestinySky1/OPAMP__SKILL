@@ -6,19 +6,26 @@ on:
       - "**/*.sp"
       - ".github/workflows/rnl-check.yml"
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
     paths:
       - "**/*.sp"
+      - "**/*.svg"
+      - "**/*.md"
       - ".github/workflows/rnl-check.yml"
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   rnl-check-and-render:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout
+      - name: Checkout source branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Download and verify RNL core 0.6.3
         shell: bash
@@ -39,7 +46,7 @@ jobs:
           echo "RNL_BIN=$RNL_BIN" >> "$GITHUB_ENV"
           "$RNL_BIN" --version
 
-      - name: Check, solve and render every schematic
+      - name: Check, solve, render and stage SVG sidecars
         shell: bash
         run: |
           set -euo pipefail
@@ -49,12 +56,15 @@ jobs:
             echo "No RNL schematic files found."
             exit 1
           fi
+          find topologies compensation cmfb -type f -path "*/schematics/*.svg" -delete
           for file in "${files[@]}"; do
             echo "::group::RNL check $file"
             "$RNL_BIN" check "$file"
             name="${file##*/}"
-            outdir="build/rnl-solved/$(dirname "$file")"
-            svgdir="build/rnl-svg/$(dirname "$file")"
+            stem="${name%.sp}"
+            source_dir="$(dirname "$file")"
+            outdir="build/rnl-solved/$source_dir"
+            svgdir="build/rnl-svg/$source_dir"
             mkdir -p "$outdir" "$svgdir"
             "$RNL_BIN" solve "$file" -o "$outdir" --solver-config 'limit="time",seconds=30'
             solved="$outdir/$name"
@@ -65,16 +75,40 @@ jobs:
             fi
             "$RNL_BIN" check "$solved"
             "$RNL_BIN" render "$solved" -o "$svgdir"
+            find "$svgdir" -maxdepth 1 -type f -name '*.svg' -size -200c -delete
+            mapfile -t rendered < <(find "$svgdir" -maxdepth 1 -type f -name "$stem.*.svg" -size +200c | sort)
+            if [ "${#rendered[@]}" -ne 1 ]; then
+              echo "Expected exactly one populated SVG for $file; found ${#rendered[@]}."
+              find "$svgdir" -maxdepth 1 -type f -name '*.svg' -print
+              exit 1
+            fi
+            cp "${rendered[0]}" "$source_dir/$stem.svg"
+            echo "Committed preview target: $source_dir/$stem.svg"
             echo "::endgroup::"
           done
-          # RNL renders an empty SVG for the empty file-level container as well as
-          # the populated subcircuit drawing. Keep only populated circuit drawings.
-          find build/rnl-svg -type f -name '*.svg' -size -200c -delete
-          svg_count="$(find build/rnl-svg -type f -name '*.svg' | wc -l)"
-          if [ "$svg_count" -lt "${#files[@]}" ]; then
-            echo "Expected at least one populated SVG per schematic; got $svg_count for ${#files[@]} source files."
+          svg_count="$(find topologies compensation cmfb -type f -path "*/schematics/*.svg" | wc -l)"
+          if [ "$svg_count" -ne "${#files[@]}" ]; then
+            echo "Expected ${#files[@]} SVG sidecars; found $svg_count."
             exit 1
           fi
+
+      - name: Commit generated SVG sidecars to the pull-request branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          TARGET_BRANCH: ${{ github.head_ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mapfile -t svg_files < <(find topologies compensation cmfb -type f -path "*/schematics/*.svg" | sort)
+          git add -- "${svg_files[@]}"
+          if git diff --cached --quiet; then
+            echo "Committed SVG previews are already up to date."
+            exit 0
+          fi
+          git commit -m "Add generated RNL SVG schematics"
+          git push origin "HEAD:$TARGET_BRANCH"
 
       - name: Upload rendered schematics
         uses: actions/upload-artifact@v4

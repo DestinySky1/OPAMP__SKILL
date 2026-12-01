@@ -56,6 +56,7 @@ language: zh-CN
 
 ### 4.2 每个模块的交付
 - `schematics/*.sp`：RNL 0.4 源文件；
+- `schematics/*.svg`：与源文件同目录、同 basename 的已渲染 SVG 预览，必须纳入 Git 版本管理；
 - `*.md`：拓扑原理、KCL、公式、偏置、适用条件和局限；
 - RNL Viewer 链接，使用 GitHub raw 文件打开；
 - CI 运行 `rnl check`、`rnl solve`、`rnl render` 并上传 SVG artifact。
@@ -76,7 +77,7 @@ language: zh-CN
 - `rnl-rendered`：已 solve 并导出 SVG；
 - `electrically-validated`：另有目标 PDK 仿真证据。
 
-RNL check/render 不等于电气验证。Generic Level-1 model 和 placeholder W/L 只用于绘图/拓扑表达，不用于 PDK sign-off。
+RNL check/render 不等于电气验证。SVG 必须与对应 SPICE/RNL 源文件一起提交，不能只保存在 CI Artifact 中。Generic Level-1 model 和 placeholder W/L 只用于绘图/拓扑表达，不用于 PDK sign-off。
 
 ## 5. 强制技术规则
 - Folded Cascode 本身不等于 Rail-to-Rail Input；必须有互补输入对及电流汇合设计。
