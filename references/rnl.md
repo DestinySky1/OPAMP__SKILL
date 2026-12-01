@@ -22,12 +22,7 @@ RNL does not infer or repair incorrect transistor connectivity. It does not repl
 
 ## Version policy
 
-This repository uses:
-- RNL language: **0.4**;
-- RNL CLI/core: **0.6.3**;
-- standard package collection: `rnl-std-all` version `0.4`.
-
-Do not mix RNL 0.3 syntax or package names into these files. Read the normative RNL 0.4 standard and the package definitions before adding new structures.
+This repository uses RNL language 0.4, RNL CLI/core 0.6.3, and standard package collection `rnl-std-all` version `0.4`.
 
 ## File conventions
 
@@ -37,42 +32,26 @@ Every RNL source file begins with:
 * @RNL(type="header") { @VERSION("0.4"); @USE-PACKAGE(name="rnl-std-all", version="0.4");}
 ```
 
-RNL records are whole-line SPICE comments beginning in column 1 with `* @RNL` or `* `. Keep all real electrical connections in SPICE statements.
+SPICE statements are the electrical source of truth. RNL records are whole-line SPICE comments and only describe schematic semantics, placement and routing.
 
-Common structures used in this repository:
-- `$DIFFERENTIAL_PAIR_N`, `$DIFFERENTIAL_PAIR_P`;
-- `$COMPLEMENTARY_DIFFERENTIAL_PAIR` for an upper PMOS and lower NMOS rail-to-rail input pair on the same inputs;
-- `$FOLDED_CASCODE` and `$CASCODE` for source/cascode/bias current paths;
-- `$CURRENT_MIRROR_N`, `$CURRENT_MIRROR_P`;
-- `$BRANCH`, `$COMMON_SOURCE_AMPLIFIER`;
-- `$SUPPLY_NET_SET`, `$GROUND_NET_SET`, `$BIAS_NET_SET`;
-- `$PORT_LIST`, `@SELECT-NET`, `@ROUTE-NET`, `@ORDER`, `@CURRENT`.
+Use only standard structures confirmed in the package reference, including `$DIFFERENTIAL_PAIR_N`, `$DIFFERENTIAL_PAIR_P`, `$COMPLEMENTARY_DIFFERENTIAL_PAIR`, `$FOLDED_CASCODE`, `$CASCODE`, `$BRANCH`, `$CURRENT_MIRROR_N`, and `$CURRENT_MIRROR_P`.
 
-Only use definitions confirmed in the standard package reference. Never invent package symbols or semantic definitions.
+## Committed SVG outputs
 
-## Drawing rules used here
+Every source schematic has a corresponding generated SVG under `schematics/rendered/`. Stable paths are listed in `schematics/README.md` and `topologies/registry.yaml`.
 
-1. Group each differential pair and each real series DC branch.
-2. Use `$COMPLEMENTARY_DIFFERENTIAL_PAIR` for complementary input pairs; do not merely place two unrelated pairs next to each other.
-3. Use `$FOLDED_CASCODE` when the source device, common-gate folding transistor and bias device share the folding node.
-4. Order functional structures from left to right; avoid ordering every transistor individually.
-5. Annotate `@CURRENT("in")` and `@CURRENT("out")` only after deriving the actual static current direction from the SPICE connectivity.
-6. Route main signal nets; let the standard fill provide supply, ground and bias symbols/labels.
-7. Inspect the SVG after solving. RNL check passing does not guarantee that the drawing is aesthetically or electrically correct.
+The script `scripts/rnl_publish_svgs.sh` maps RNL-generated filenames into stable, human-readable paths. GitHub Actions runs it after check/solve/render, commits updated SVGs to `main`, and uploads the same set as an artifact. Pull-request runs generate SVGs in the job workspace and attach them as an artifact for review; they do not write to the PR branch.
 
-## Validation workflow
+## Validation
 
-Use the official RNL core 0.6.3 CLI. Verify downloaded binaries with the SHA256 file published alongside the release.
+Run:
 
 ```bash
 rnl --version
-rnl check path/to/circuit.sp
-rnl solve path/to/circuit.sp -o build/solved
-rnl check build/solved/circuit.sp
-rnl render build/solved/circuit.sp -o build/svg
+./scripts/rnl_check_all.sh
 ```
 
-Fix all errors, structural violations and warnings before marking a source as `rnl-checked`. Inspect rendered SVGs for correct signal flow, device orientation, matched-device symmetry, supply rails, bias labels, port placement and wire crossings.
+The local script checks, solves and renders every RNL source and updates `schematics/rendered/`. Inspect every SVG for signal flow, device orientation, differential symmetry, bias labels, port placement and wire crossings.
 
 ## Status separation
 
@@ -81,6 +60,7 @@ Fix all errors, structural violations and warnings before marking a source as `r
 | `schematic-source` | SPICE + RNL source has been authored |
 | `rnl-checked` | CLI reports no errors or structural violations |
 | `rnl-rendered` | Layout solved and SVG rendered |
+| `svg-committed` | Corresponding SVG is committed under `schematics/rendered/` |
 | `electrically-validated` | Separately passed PDK simulation and design acceptance |
 
-Do not infer one status from another.
+RNL check/render does not establish PDK electrical validation.
