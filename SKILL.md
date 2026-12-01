@@ -92,6 +92,6 @@ RNL check/render 不等于电气验证。Generic Level-1 model 和 placeholder W
 - schematic-source：有 RNL/SPICE 源文件；
 - rnl-checked：RNL CLI 校验通过；
 - rnl-rendered：已求解并渲染 SVG；
-- svg-committed：对应 SVG 已提交到 Git；
+- svg-committed：对应 SVG 已提交到与 .sp 源文件相同的 schematics/ 目录；
 - validated：精确晶体管级拓扑、PDK 尺寸及可复现仿真均通过；
 - post-layout-validated：包含寄生提取的版图后结果通过。

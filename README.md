@@ -10,25 +10,27 @@
 - RNL Viewer 可交互查看原理图；
 - RNL core 0.6.3 执行 check、solve、render；
 - 生成的 SVG 原理图作为正式文件提交到 各模块自己的 `schematics/` 目录，不是仅保存在 CI Artifact；
-- GitHub Actions 在 main 分支更新原理图后自动刷新并提交 SVG，同时保留 Artifact 下载。
+- GitHub Actions 在 main 分支更新原理图后自动刷新并提交 SVG 到对应源文件目录，同时保留 Artifact 下载。
 
 原理图索引、SVG 预览和在线 Viewer 链接见 [schematics/README.md](schematics/README.md)，RNL 使用规范见 [references/rnl.md](references/rnl.md)。
 
 ## 原理图覆盖清单
 
-| 模块 | RNL 源文件 | 已发布 SVG |
+每个拓扑的 SVG 均与对应 .sp 源文件放在同一个 schematics/ 目录中。
+
+| 模块 | RNL 源文件 | 同目录 SVG |
 |---|---|---|
-| Telescopic | `topologies/first_stage/schematics/telescopic_ota.sp` | `topologies/first_stage/schematics/first_stage/telescopic_ota.svg` |
-| NMOS-input Folded Cascode | `topologies/first_stage/schematics/folded_cascode_nmos_input.sp` | `topologies/first_stage/schematics/first_stage/folded_cascode_nmos.svg` |
-| Rail-to-Rail Folded Cascode | `topologies/first_stage/schematics/rail_to_rail_folded_cascode.sp` | `topologies/first_stage/schematics/first_stage/rail_to_rail_folded_cascode.svg` |
-| Common Source | `topologies/second_stage/schematics/common_source_diff.sp` | `topologies/first_stage/schematics/second_stage/common_source.svg` |
-| Class-AB common-source | `topologies/second_stage/schematics/class_ab_common_source.sp` | `topologies/first_stage/schematics/second_stage/class_ab_common_source.svg` |
-| Class-AB source follower | `topologies/second_stage/schematics/class_ab_source_follower.sp` | `topologies/first_stage/schematics/second_stage/class_ab_source_follower.svg` |
-| Class-AB replica branch | `topologies/second_stage/schematics/class_ab_replica_branch.sp` | `topologies/first_stage/schematics/second_stage/class_ab_replica_branch.svg` |
-| Source Follower | `topologies/second_stage/schematics/source_follower_buffer.sp` | `topologies/first_stage/schematics/second_stage/source_follower.svg` |
-| Miller Rz-Cc | `compensation/schematics/miller_rc_diff.sp` | `topologies/first_stage/schematics/compensation/miller_rc_diff.svg` |
-| Continuous-Time CMFB | `cmfb/schematics/continuous_time_cmfb.sp` | `topologies/first_stage/schematics/cmfb/continuous_time_cmfb.svg` |
-| Switched-Capacitor CMFB | `cmfb/schematics/switched_capacitor_cmfb.sp` | `topologies/first_stage/schematics/cmfb/switched_capacitor_cmfb.svg` |
+| Telescopic | [`telescopic_ota.sp`](topologies/first_stage/schematics/telescopic_ota.sp) | [`telescopic_ota.svg`](topologies/first_stage/schematics/telescopic_ota.svg) |
+| NMOS-input Folded Cascode | [`folded_cascode_nmos_input.sp`](topologies/first_stage/schematics/folded_cascode_nmos_input.sp) | [`folded_cascode_nmos_input.svg`](topologies/first_stage/schematics/folded_cascode_nmos_input.svg) |
+| Rail-to-Rail Folded Cascode | [`rail_to_rail_folded_cascode.sp`](topologies/first_stage/schematics/rail_to_rail_folded_cascode.sp) | [`rail_to_rail_folded_cascode.svg`](topologies/first_stage/schematics/rail_to_rail_folded_cascode.svg) |
+| Common Source | [`common_source_diff.sp`](topologies/second_stage/schematics/common_source_diff.sp) | [`common_source_diff.svg`](topologies/second_stage/schematics/common_source_diff.svg) |
+| Class-AB common-source | [`class_ab_common_source.sp`](topologies/second_stage/schematics/class_ab_common_source.sp) | [`class_ab_common_source.svg`](topologies/second_stage/schematics/class_ab_common_source.svg) |
+| Class-AB source follower | [`class_ab_source_follower.sp`](topologies/second_stage/schematics/class_ab_source_follower.sp) | [`class_ab_source_follower.svg`](topologies/second_stage/schematics/class_ab_source_follower.svg) |
+| Class-AB replica branch | [`class_ab_replica_branch.sp`](topologies/second_stage/schematics/class_ab_replica_branch.sp) | [`class_ab_replica_branch.svg`](topologies/second_stage/schematics/class_ab_replica_branch.svg) |
+| Source Follower | [`source_follower_buffer.sp`](topologies/second_stage/schematics/source_follower_buffer.sp) | [`source_follower_buffer.svg`](topologies/second_stage/schematics/source_follower_buffer.svg) |
+| Miller Rz-Cc | [`miller_rc_diff.sp`](compensation/schematics/miller_rc_diff.sp) | [`miller_rc_diff.svg`](compensation/schematics/miller_rc_diff.svg) |
+| Continuous-Time CMFB | [`continuous_time_cmfb.sp`](cmfb/schematics/continuous_time_cmfb.sp) | [`continuous_time_cmfb.svg`](cmfb/schematics/continuous_time_cmfb.svg) |
+| Switched-Capacitor CMFB | [`switched_capacitor_cmfb.sp`](cmfb/schematics/switched_capacitor_cmfb.sp) | [`switched_capacitor_cmfb.svg`](cmfb/schematics/switched_capacitor_cmfb.svg) |
 
 ## 当前模块状态
 
@@ -52,20 +54,17 @@ OPAMP__SKILL/
 ├── topologies/
 │   ├── registry.yaml
 │   ├── first_stage/
+│   │   └── schematics/  (*.sp + *.svg)
 │   └── second_stage/
+│       └── schematics/  (*.sp + *.svg)
 ├── compensation/
+│   └── schematics/      (*.sp + *.svg)
 ├── cmfb/
+│   └── schematics/      (*.sp + *.svg)
 ├── schematics/
 │   └── README.md
-├── topologies/
-│   ├── first_stage/schematics/*.sp + *.svg
-│   └── second_stage/schematics/*.sp + *.svg
-├── compensation/schematics/*.sp + *.svg
-├── cmfb/schematics/*.sp + *.svg
 ├── references/
 ├── scripts/
-│   ├── rnl_check_all.sh
-│   └── rnl_publish_svgs.sh
 └── templates/
 ```
 
