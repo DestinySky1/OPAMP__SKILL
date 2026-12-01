@@ -2,20 +2,22 @@
 
 ## 1. Use case
 
-Switched-capacitor CMFB senses output common-mode through clocked sampling and charge sharing. It is suitable for sampled-data/SC amplifier contexts and may be useful where a continuous-time common-mode detector is difficult to implement under tight voltage headroom.
+Switched-capacitor CMFB senses output common-mode through clocked sampling and charge sharing. It is suitable for sampled-data/SC amplifier contexts.
 
-## 2. Functional sequence
+## 2. RNL reference circuit
 
-1. During phase phi1, sampling capacitors connect to the output common-mode and/or reference according to the selected circuit.
-2. During phase phi2, charge is transferred/shared with the feedback capacitor or control node.
-3. The resulting control voltage adjusts a bias/current branch to drive output common-mode toward VOCM,ref.
+RNL source: [switched_capacitor_cmfb.sp](schematics/switched_capacitor_cmfb.sp).
 
-The exact switch topology, capacitor polarity, reset sequence and control transfer must be documented from the actual schematic. Do not infer transistor-level connectivity from this generic sequence.
+- S1/S2 sample VOP/VON onto matched C1/C2 during PHI1.
+- S3/S4 connect the sampled capacitor plates to the common sampling node during PHI2.
+- CH holds the charge-shared common-mode sample.
+- EERR is an idealized error interface, not a transistor-level CMFB amplifier.
+
+This is a reference sampler and charge-sharing front end, not a complete closed-loop switched-capacitor CMFB. The non-overlap clock generator, reference reset, actuator and loop compensation must be designed for the target sampled-data system.
 
 ## 3. Design variables
 
-- clock frequency;
-- non-overlap interval;
+- clock frequency and phase non-overlap;
 - sampling and hold capacitances;
 - charge-sharing ratio;
 - switch on-resistance;
@@ -38,3 +40,7 @@ For DC/AC small-signal approximations, an idealized averaged model may be used o
 - sampled noise;
 - CMFB stability in the appropriate sampled-data model;
 - interaction with differential loop.
+
+## 6. RNL drawing
+
+Open the [SC-CMFB sampler](https://rich-netlist.github.io/rnl/viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDestinySky1%2FOPAMP__SKILL%2Fmain%2Fcmfb%2Fschematics%2Fswitched_capacitor_cmfb.sp).

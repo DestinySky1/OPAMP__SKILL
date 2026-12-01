@@ -1,6 +1,6 @@
 * Continuous-time CMFB sensing amplifier.
-* R1/R2 average the differential outputs; M1/M2 compare sensed common-mode with VCM_REF.
-* VCM_CTRL is the error-amplifier output and must drive the selected OTA common-mode actuator.
+* R1/R2 average VOP/VON; M1/M2 compare sensed common-mode with VCM_REF.
+* M3/M4 form a PMOS mirror load; VCM_CTRL drives the selected output common-mode actuator.
 * Reference topology only: values and W/L are illustrative, not a PDK design.
 * @RNL(type="header") { @VERSION("0.4"); @USE-PACKAGE(name="rnl-std-all", version="0.4");}
 .model nch nmos level=1
@@ -19,7 +19,6 @@ M5 tail vbias_tail vss vss nch W=4u L=1u
 *   &vbias_tail @ADD-TO $BIAS_NET_SET;
 *   %dp = #M1(left) #M2(right) #M5(tail) @AS $DIFFERENTIAL_PAIR_N;
 *   %mirror = #M3(ref) #M4(out) @AS $CURRENT_MIRROR_P;
-*   {%dp %mirror #R1 #R2} @GROUP;
 *   %nets = # @SELECT-NET;
 *   %nets @ROUTE-NET;
 *   $PORT_LIST @ATTACH;

@@ -1,0 +1,75 @@
+name: RNL schematic validation
+
+on:
+  pull_request:
+    paths:
+      - "**/*.sp"
+      - ".github/workflows/rnl-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.sp"
+      - ".github/workflows/rnl-check.yml"
+  workflow_dispatch:
+
+jobs:
+  rnl-check-and-render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download RNL core 0.6.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rnl"
+          curl --fail --location --retry 3 \
+            https://github.com/rich-netlist/rnl/releases/download/core-v0.6.3/rnl-x86_64-unknown-linux-musl.tar.gz \
+            --output "$RUNNER_TEMP/rnl.tar.gz"
+          tar -xzf "$RUNNER_TEMP/rnl.tar.gz" -C "$RUNNER_TEMP/rnl"
+          RNL_BIN="$(find "$RUNNER_TEMP/rnl" -type f -name rnl -perm -u+x | head -n 1)"
+          if [ -z "$RNL_BIN" ]; then
+            RNL_BIN="$(find "$RUNNER_TEMP/rnl" -type f -name rnl | head -n 1)"
+            chmod +x "$RNL_BIN"
+          fi
+          echo "RNL_BIN=$RNL_BIN" >> "$GITHUB_ENV"
+          "$RNL_BIN" --version
+
+      - name: Check, solve and render every schematic
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/rnl-solved build/rnl-svg
+          mapfile -t files < <(find topologies compensation cmfb -type f -path "*/schematics/*.sp" | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No RNL schematic files found."
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            echo "::group::RNL check $file"
+            "$RNL_BIN" check "$file"
+            rel="${file#*/schematics/}"
+            name="${file##*/}"
+            stem="${name%.sp}"
+            outdir="build/rnl-solved/$(dirname "$file")"
+            svgdir="build/rnl-svg/$(dirname "$file")"
+            mkdir -p "$outdir" "$svgdir"
+            "$RNL_BIN" solve "$file" -o "$outdir" --solver-config 'limit="time",seconds=30'
+            solved="$outdir/$name"
+            if [ ! -f "$solved" ]; then
+              echo "Expected solved file not found: $solved"
+              find build/rnl-solved -type f -print
+              exit 1
+            fi
+            "$RNL_BIN" check "$solved"
+            "$RNL_BIN" render "$solved" -o "$svgdir"
+            echo "::endgroup::"
+          done
+
+      - name: Upload rendered schematics
+        uses: actions/upload-artifact@v4
+        with:
+          name: opamp-rnl-schematics
+          path: build/rnl-svg/
+          if-no-files-found: error
