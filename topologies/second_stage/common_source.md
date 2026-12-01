@@ -54,3 +54,7 @@ The common-source stage is a conventional starting point for Miller compensation
 - Output current is generally tied to the available branch bias/current capability.
 - Large capacitive loads can require substantial static current.
 - Output swing depends on the current-source load compliance and output common-mode.
+
+## SVG previews
+
+![Differential common-source second-stage schematic](schematics/common_source_diff.svg)

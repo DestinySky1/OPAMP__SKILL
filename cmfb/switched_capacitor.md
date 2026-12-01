@@ -44,3 +44,7 @@ For DC/AC small-signal approximations, an idealized averaged model may be used o
 ## 6. RNL drawing
 
 Open the [SC-CMFB sampler](https://rich-netlist.github.io/rnl/viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDestinySky1%2FOPAMP__SKILL%2Fmain%2Fcmfb%2Fschematics%2Fswitched_capacitor_cmfb.sp).
+
+## SVG previews
+
+![Switched-capacitor CMFB sampler schematic](schematics/switched_capacitor_cmfb.svg)

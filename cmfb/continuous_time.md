@@ -56,3 +56,7 @@ A lecture-note heuristic suggests beginning near 30% of differential-loop bandwi
 ## 6. RNL drawing
 
 Open the [continuous-time CMFB sensing amplifier](https://rich-netlist.github.io/rnl/viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDestinySky1%2FOPAMP__SKILL%2Fmain%2Fcmfb%2Fschematics%2Fcontinuous_time_cmfb.sp).
+
+## SVG previews
+
+![Continuous-time CMFB schematic](schematics/continuous_time_cmfb.svg)
