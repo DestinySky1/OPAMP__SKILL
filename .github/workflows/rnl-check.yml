@@ -11,6 +11,7 @@ on:
       - ".github/workflows/rnl-check.yml"
       - "scripts/rnl_publish_svgs.sh"
       - "scripts/rnl_check_all.sh"
+      - "README.md"
   push:
     branches: [main]
     paths:
@@ -18,6 +19,7 @@ on:
       - ".github/workflows/rnl-check.yml"
       - "scripts/rnl_publish_svgs.sh"
       - "scripts/rnl_check_all.sh"
+      - "README.md"
   workflow_dispatch:
 
 permissions:
@@ -103,7 +105,8 @@ jobs:
           ./scripts/rnl_publish_svgs.sh build/rnl-svg .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- schematics/rendered topologies/first_stage/schematics topologies/second_stage/schematics compensation/schematics cmfb/schematics
+          git add -u -- schematics/rendered
+          git add -- topologies/first_stage/schematics/*.svg topologies/second_stage/schematics/*.svg compensation/schematics/*.svg cmfb/schematics/*.svg
           if git diff --cached --quiet; then
             echo "Committed SVGs are already up to date."
           else
