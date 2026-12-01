@@ -9,7 +9,7 @@
 - RNL 注释定义符号、布局、器件结构和导线；
 - RNL Viewer 可交互查看原理图；
 - RNL core 0.6.3 执行 check、solve、render；
-- 生成的 SVG 原理图作为正式文件提交到 `schematics/rendered/`，不是仅保存在 CI Artifact；
+- 生成的 SVG 原理图作为正式文件提交到 各模块自己的 `schematics/` 目录，不是仅保存在 CI Artifact；
 - GitHub Actions 在 main 分支更新原理图后自动刷新并提交 SVG，同时保留 Artifact 下载。
 
 原理图索引、SVG 预览和在线 Viewer 链接见 [schematics/README.md](schematics/README.md)，RNL 使用规范见 [references/rnl.md](references/rnl.md)。
@@ -18,17 +18,17 @@
 
 | 模块 | RNL 源文件 | 已发布 SVG |
 |---|---|---|
-| Telescopic | `topologies/first_stage/schematics/telescopic_ota.sp` | `schematics/rendered/first_stage/telescopic_ota.svg` |
-| NMOS-input Folded Cascode | `topologies/first_stage/schematics/folded_cascode_nmos_input.sp` | `schematics/rendered/first_stage/folded_cascode_nmos.svg` |
-| Rail-to-Rail Folded Cascode | `topologies/first_stage/schematics/rail_to_rail_folded_cascode.sp` | `schematics/rendered/first_stage/rail_to_rail_folded_cascode.svg` |
-| Common Source | `topologies/second_stage/schematics/common_source_diff.sp` | `schematics/rendered/second_stage/common_source.svg` |
-| Class-AB common-source | `topologies/second_stage/schematics/class_ab_common_source.sp` | `schematics/rendered/second_stage/class_ab_common_source.svg` |
-| Class-AB source follower | `topologies/second_stage/schematics/class_ab_source_follower.sp` | `schematics/rendered/second_stage/class_ab_source_follower.svg` |
-| Class-AB replica branch | `topologies/second_stage/schematics/class_ab_replica_branch.sp` | `schematics/rendered/second_stage/class_ab_replica_branch.svg` |
-| Source Follower | `topologies/second_stage/schematics/source_follower_buffer.sp` | `schematics/rendered/second_stage/source_follower.svg` |
-| Miller Rz-Cc | `compensation/schematics/miller_rc_diff.sp` | `schematics/rendered/compensation/miller_rc_diff.svg` |
-| Continuous-Time CMFB | `cmfb/schematics/continuous_time_cmfb.sp` | `schematics/rendered/cmfb/continuous_time_cmfb.svg` |
-| Switched-Capacitor CMFB | `cmfb/schematics/switched_capacitor_cmfb.sp` | `schematics/rendered/cmfb/switched_capacitor_cmfb.svg` |
+| Telescopic | `topologies/first_stage/schematics/telescopic_ota.sp` | `topologies/first_stage/schematics/first_stage/telescopic_ota.svg` |
+| NMOS-input Folded Cascode | `topologies/first_stage/schematics/folded_cascode_nmos_input.sp` | `topologies/first_stage/schematics/first_stage/folded_cascode_nmos.svg` |
+| Rail-to-Rail Folded Cascode | `topologies/first_stage/schematics/rail_to_rail_folded_cascode.sp` | `topologies/first_stage/schematics/first_stage/rail_to_rail_folded_cascode.svg` |
+| Common Source | `topologies/second_stage/schematics/common_source_diff.sp` | `topologies/first_stage/schematics/second_stage/common_source.svg` |
+| Class-AB common-source | `topologies/second_stage/schematics/class_ab_common_source.sp` | `topologies/first_stage/schematics/second_stage/class_ab_common_source.svg` |
+| Class-AB source follower | `topologies/second_stage/schematics/class_ab_source_follower.sp` | `topologies/first_stage/schematics/second_stage/class_ab_source_follower.svg` |
+| Class-AB replica branch | `topologies/second_stage/schematics/class_ab_replica_branch.sp` | `topologies/first_stage/schematics/second_stage/class_ab_replica_branch.svg` |
+| Source Follower | `topologies/second_stage/schematics/source_follower_buffer.sp` | `topologies/first_stage/schematics/second_stage/source_follower.svg` |
+| Miller Rz-Cc | `compensation/schematics/miller_rc_diff.sp` | `topologies/first_stage/schematics/compensation/miller_rc_diff.svg` |
+| Continuous-Time CMFB | `cmfb/schematics/continuous_time_cmfb.sp` | `topologies/first_stage/schematics/cmfb/continuous_time_cmfb.svg` |
+| Switched-Capacitor CMFB | `cmfb/schematics/switched_capacitor_cmfb.sp` | `topologies/first_stage/schematics/cmfb/switched_capacitor_cmfb.svg` |
 
 ## 当前模块状态
 
@@ -56,12 +56,12 @@ OPAMP__SKILL/
 ├── compensation/
 ├── cmfb/
 ├── schematics/
-│   ├── README.md
-│   └── rendered/
-│       ├── first_stage/*.svg
-│       ├── second_stage/*.svg
-│       ├── compensation/*.svg
-│       └── cmfb/*.svg
+│   └── README.md
+├── topologies/
+│   ├── first_stage/schematics/*.sp + *.svg
+│   └── second_stage/schematics/*.sp + *.svg
+├── compensation/schematics/*.sp + *.svg
+├── cmfb/schematics/*.sp + *.svg
 ├── references/
 ├── scripts/
 │   ├── rnl_check_all.sh
@@ -72,7 +72,7 @@ OPAMP__SKILL/
 ## 使用方式
 1. 读取根目录 SKILL.md。
 2. 按 registry.yaml 加载需要的 topology。
-3. 阅读拓扑 Markdown、对应 RNL/SPICE 源文件和 `schematics/rendered/` 中的 SVG。
+3. 阅读拓扑 Markdown、对应 RNL/SPICE 源文件和 各模块自己的 `schematics/` 目录 中的 SVG。
 4. 在 RNL Viewer 中检查原理图，或使用 RNL CLI 执行 check/solve/render。
 5. 使用 core 中的 gm/Id、尺寸、仿真和迭代方法。
 6. 只有具备目标 PDK 仿真证据后，才将模块标记为 validated。

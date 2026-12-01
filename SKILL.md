@@ -17,7 +17,7 @@ language: zh-CN
 3. core/02_gmid_characterization.md 和 core/03_device_sizing.md；
 4. topologies/registry.yaml 中对应拓扑；
 5. 对应拓扑 Markdown 和 `schematics/` 下的 RNL/SPICE 文件；
-6. `schematics/rendered/` 下与源文件对应的 SVG；
+6. 与 `.sp` 同目录、同 basename 的 `.svg` 文件；
 7. compensation/ 和 cmfb/ 中实际使用的模块及其 RNL 文件；
 8. schematics/README.md 与 references/rnl.md；
 9. 仿真阶段读取 core/04_simulation_and_iteration.md。
@@ -48,10 +48,10 @@ language: zh-CN
 
 ### 4.2 每个模块的交付
 - `schematics/*.sp`：RNL 0.4 源文件；
-- `schematics/rendered/**/*.svg`：由对应 RNL 源文件生成并提交到 Git 的 SVG；
+- 各模块 `schematics/*.svg`：由对应 RNL 源文件生成并提交到 Git 的 SVG；
 - `*.md`：拓扑原理、KCL、公式、偏置、适用条件和局限；
 - RNL Viewer 链接，使用 GitHub raw 文件打开；
-- CI 运行 `rnl check`、`rnl solve`、`rnl render`，将 SVG 提交至 main 并上传 Artifact。
+- CI 运行 `rnl check`、`rnl solve`、`rnl render`，将 SVG 提交至对应源文件所在目录，并上传 Artifact。
 
 ### 4.3 校验与绘制
 使用 RNL core 0.6.3（语言版本 0.4）：
@@ -59,7 +59,7 @@ language: zh-CN
 2. `rnl solve FILE.sp -o DIR`；
 3. 对求解后的文件再次 `rnl check`；
 4. `rnl render SOLVED_FILE -o SVG_DIR`；
-5. 使用 `scripts/rnl_publish_svgs.sh` 将生成结果映射到稳定文件名；
+5. 使用 `scripts/rnl_publish_svgs.sh` 将生成结果映射到与源文件同 basename 的文件名；
 6. 检查 SVG 的信号流、器件朝向、差分对称性、偏置标签和导线交叉。
 
 如果当前环境没有 RNL CLI 或 CI 结果，不得声称已完成 RNL 校验。
@@ -68,7 +68,7 @@ language: zh-CN
 - `schematic-source`：已写 RNL/SPICE 源文件；
 - `rnl-checked`：RNL check 无 error/violation；
 - `rnl-rendered`：已 solve 并导出 SVG；
-- `svg-committed`：对应 SVG 已提交到 Git；
+- `svg-committed`：对应 SVG 已提交到与源文件相同的 `schematics/` 目录；
 - `electrically-validated`：另有目标 PDK 仿真证据。
 
 RNL check/render 不等于电气验证。Generic Level-1 model 和 placeholder W/L 只用于绘图/拓扑表达，不用于 PDK sign-off。
