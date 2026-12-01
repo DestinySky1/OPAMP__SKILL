@@ -4,9 +4,9 @@
 
 For fully differential outputs:
 
-[
+\[
 V_{oc}=(V_{op}+V_{on})/2
-]
+\]
 
 The CMFB loop senses output common-mode and adjusts a control node that changes the output-stage common-mode operating point. It must not suppress the intended differential signal.
 

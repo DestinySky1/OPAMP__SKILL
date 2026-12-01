@@ -62,31 +62,31 @@ PMOS input pair          NMOS input pair
 
 理想电流汇合且信号极性正确时：
 
-[
+\[
 G_{m,eff}(V_{CM})approx g_{mn}(V_{CM})+g_{mp}(V_{CM})
-]
+\]
 
 实际应写为：
 
-[
+\[
 G_{m,eff}(V_{CM})=
 \alpha_n(V_{CM})g_{mn}(V_{CM})+
 \alpha_p(V_{CM})g_{mp}(V_{CM})
-]
+\]
 
 其中 alpha 表示电流汇合网络的有效传输系数，应由实际电路提取。
 
 平衡差分对的单对跨导近似：
 
-[
+\[
 G_{m,pair}\approx g_m=\frac{g_m}{I_D}\frac{I_T}{2}
-]
+\]
 
 因此：
 
-[
+\[
 I_T\approx\frac{2G_{m,pair}}{g_m/I_D}
-]
+\]
 
 普通互补输入对的总跨导会随 VCM 变化：中间区域两组可能同时工作，两端则可能仅一组工作。不能把两组 gm 相加后假定全范围恒定。
 
@@ -98,9 +98,9 @@ I_T\approx\frac{2G_{m,pair}}{g_m/I_D}
 
 设计目标：
 
-[
+\[
 \epsilon_{gm}=\frac{G_{m,max}-G_{m,min}}{G_{m,avg}}\times100\%
-]
+\]
 
 若规格没有给出容差，可把约 ±5% 作为初始探索目标，而非保证指标。还应检查噪声、offset、功耗和 slew current 随 VCM 的变化。
 
@@ -108,38 +108,38 @@ I_T\approx\frac{2G_{m,pair}}{g_m/I_D}
 
 第一级差分增益的一阶估算：
 
-[
+\[
 A_{v1,d}\approx G_{m,eff}R_{out,d}
-]
+\]
 
-[
+\[
 R_{out,d}\approx R_{up}\parallel R_{down}
-]
+\]
 
 一个典型共栅级联支路的近似输出电阻：
 
-[
+\[
 R_{cas}\approx r_{o,c}+r_{o,l}+
 (g_{m,c}+g_{mb,c})r_{o,c}r_{o,l}
-]
+\]
 
 在级联增益较大时：
 
-[
+\[
 R_{cas}\approx(g_{m,c}+g_{mb,c})r_{o,c}r_{o,l}
-]
+\]
 
 这是局部一阶模型。实际电路可能包含多级 cascode、电流镜和浮动电流源，必须按实际小信号等效电路重新推导。
 
 对所有堆叠器件列出饱和条件。输入共模边界的初始估算可用：
 
-[
+\[
 V_{CM,min,n}\gtrsim V_{SS}+V_{GS,n}+V_{DSAT,tail}
-]
+\]
 
-[
+\[
 V_{CM,max,p}\lesssim V_{DD}-V_{SG,p}-V_{SDAT,tail}
-]
+\]
 
 这些只是尾源相关边界；输入管漏端、折叠管和共栅管的约束也必须逐一列出。最终通过 DC sweep 检查整个共模范围内的实际工作区和电压余量。
 
@@ -154,9 +154,9 @@ V_{CM,max,p}\lesssim V_{DD}-V_{SG,p}-V_{SDAT,tail}
 7. 在完整电路中复核实际 gm/ID、gm/gds、寄生和 headroom。
 8. 记录每只器件的角色、L/W、ID、gm、gds、VDS 和工作区。
 
-[
+\[
 I_D=\frac{g_m}{g_m/I_D},\qquad W=\frac{I_D}{I_D/W}
-]
+\]
 
 平方律只用于初步直觉估算，最终尺寸必须来自 PDK lookup 与 Spectre operating point。
 

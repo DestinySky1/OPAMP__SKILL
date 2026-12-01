@@ -15,13 +15,13 @@ This is a buffer example, not a high-voltage-gain common-source stage.
 
 For a simplified source follower with effective load (R_L'):
 
-[
+\[
 A_v\approx\frac{g_mR_L'}{1+g_mR_L'}
-]
+\]
 
-[
+\[
 R_{out}\approx\frac{1}{g_m+g_{mb}+g_{load}}
-]
+\]
 
 Use the complete small-signal model to include body effect, finite output resistance, load and bias-device conductance.
 
