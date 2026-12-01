@@ -1,0 +1,35 @@
+schema_version: 1
+topologies:
+  first_stage:
+    telescopic:
+      file: topologies/first_stage/telescopic.md
+      status: reference-case
+      maturity: method
+      tags: [high-gain, low-headroom, cascode]
+    folded_cascode:
+      file: topologies/first_stage/folded_cascode.template.md
+      status: template
+      maturity: draft
+      tags: [high-gain, cascode, wider-input-common-mode]
+  second_stage:
+    common_source:
+      file: topologies/second_stage/common_source.md
+      status: reference-case
+      maturity: method
+      tags: [voltage-gain, two-stage-ota]
+    class_ab:
+      file: topologies/second_stage/class_ab.md
+      status: design-method
+      maturity: method
+      tags: [push-pull, high-output-current, capacitive-load]
+compensation:
+  miller:
+    file: compensation/miller.md
+    status: reference-method
+cmfb:
+  continuous_time:
+    file: cmfb/continuous_time.md
+    status: method
+  switched_capacitor:
+    file: cmfb/switched_capacitor.md
+    status: method

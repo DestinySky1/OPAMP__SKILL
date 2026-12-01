@@ -1,0 +1,53 @@
+project:
+  name: TBD
+  owner: TBD
+  pdk: TBD
+  process_node: TBD
+  model_version: TBD
+  temperature_c: [TBD]
+  corners: [TT]
+supply:
+  vdd_v: TBD
+  vss_v: 0
+architecture:
+  first_stage: TBD
+  second_stage: TBD
+  compensation: TBD
+  cmfb: TBD
+interfaces:
+  input_common_mode_v: [TBD, TBD]
+  output_common_mode_v: TBD
+  output_load:
+    type: per_output_to_ground
+    capacitance_f: TBD
+  feedback:
+    cs_f: TBD
+    cf_f: TBD
+performance:
+  open_loop_dc_gain_db: TBD
+  ug_bw_hz: TBD
+  differential_loop_phase_margin_deg: TBD
+  cmfb_phase_margin_deg: TBD
+  slew_rate_positive_v_per_s: TBD
+  slew_rate_negative_v_per_s: TBD
+  settling_time_s: TBD
+  settling_error_fraction: TBD
+  noise_type: output_differential_rms
+  noise_integral_band_hz: [TBD, TBD]
+  noise_limit_v_rms: TBD
+  output_swing_definition: TBD
+  output_swing_v: [TBD, TBD]
+  power_limit_w: TBD
+verification:
+  dc: required
+  ac: required
+  stb_differential: required
+  stb_cmfb: required
+  transient: required
+  noise: required
+  swing: required
+  pvt: TBD
+  monte_carlo: TBD
+notes:
+  assumptions: []
+  unresolved_items: []
