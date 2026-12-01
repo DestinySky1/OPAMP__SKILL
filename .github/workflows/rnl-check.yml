@@ -100,7 +100,7 @@ jobs:
             exit 0
           fi
           git reset --hard origin/main
-          ./scripts/rnl_publish_svgs.sh build/rnl-svg schematics/rendered
+          ./scripts/rnl_publish_svgs.sh build/rnl-svg .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
