@@ -66,3 +66,7 @@ For Class-AB, the small-signal transconductance seen through the compensation pa
 - UGB and settling pass;
 - positive/negative slew rates pass;
 - stability remains acceptable across load and PVT.
+
+## SVG schematic preview
+
+![Differential Miller Rz-Cc schematic](schematics/miller_rc_diff.svg)
