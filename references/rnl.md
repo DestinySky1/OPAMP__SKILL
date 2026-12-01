@@ -38,9 +38,9 @@ Use only standard structures confirmed in the package reference, including `$DIF
 
 ## Committed SVG outputs
 
-Every source schematic has a corresponding generated SVG under `schematics/rendered/`. Stable paths are listed in `schematics/README.md` and `topologies/registry.yaml`.
+Every source schematic has a corresponding generated SVG beside it in the same module `schematics/` directory. The SVG uses the same basename as its `.sp` source. Paths are listed in `schematics/README.md` and `topologies/registry.yaml`.
 
-The script `scripts/rnl_publish_svgs.sh` maps RNL-generated filenames into stable, human-readable paths. GitHub Actions runs it after check/solve/render, commits updated SVGs to `main`, and uploads the same set as an artifact. Pull-request runs generate SVGs in the job workspace and attach them as an artifact for review; they do not write to the PR branch.
+The script `scripts/rnl_publish_svgs.sh` maps RNL-generated filenames to SVG sidecars beside their source `.sp` files. GitHub Actions runs it after check/solve/render, commits updated SVGs to the corresponding module directories on `main`, and uploads the same set as an artifact. Pull-request runs generate SVGs in the job workspace and attach them as an artifact for review; they do not write to the PR branch.
 
 ## Validation
 
@@ -51,7 +51,7 @@ rnl --version
 ./scripts/rnl_check_all.sh
 ```
 
-The local script checks, solves and renders every RNL source and updates `schematics/rendered/`. Inspect every SVG for signal flow, device orientation, differential symmetry, bias labels, port placement and wire crossings.
+The local script checks, solves and renders every RNL source and updates the matching `.svg` sidecar beside each `.sp` file. Inspect every SVG for signal flow, device orientation, differential symmetry, bias labels, port placement and wire crossings.
 
 ## Status separation
 
@@ -60,7 +60,7 @@ The local script checks, solves and renders every RNL source and updates `schema
 | `schematic-source` | SPICE + RNL source has been authored |
 | `rnl-checked` | CLI reports no errors or structural violations |
 | `rnl-rendered` | Layout solved and SVG rendered |
-| `svg-committed` | Corresponding SVG is committed under `schematics/rendered/` |
+| `svg-committed` | Corresponding SVG is committed beside its `.sp` source in the module `schematics/` directory |
 | `electrically-validated` | Separately passed PDK simulation and design acceptance |
 
 RNL check/render does not establish PDK electrical validation.

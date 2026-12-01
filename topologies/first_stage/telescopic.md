@@ -74,3 +74,7 @@ Generate input-pair tail bias and NMOS/PMOS cascode biases from a reference-curr
 - Transient: differential slew and settling.
 - Noise: input pair and load/cascode contributions.
 - PVT: bias and headroom margins.
+
+## SVG 原理图预览
+
+![Telescopic Cascode OTA 原理图](schematics/telescopic_ota.svg)

@@ -212,3 +212,11 @@ The RNL files contain generic transistor models and placeholder W/L. The VGP/VGN
 - Pereira-Rial et al., ICECS 2020, robust Class-AB output stage: https://doi.org/10.1109/ICECS49266.2020.9294975
 - Design of Two-Stage Class AB CMOS Buffers, ETRI Journal 2011: https://doi.org/10.4218/etrij.11.0110.0465
 - Carrillo et al., rail-to-rail constant-gm opamp, 2004: https://doi.org/10.1016/j.vlsi.2003.09.003
+
+## SVG 原理图预览
+
+![Class-AB 共源推挽原理图](schematics/class_ab_common_source.svg)
+
+![Class-AB 互补源跟随器原理图](schematics/class_ab_source_follower.svg)
+
+![Class-AB Replica Branch 原理图](schematics/class_ab_replica_branch.svg)

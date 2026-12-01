@@ -53,3 +53,7 @@ Use the complete small-signal model to include body effect, finite output resist
 ## 6. RNL drawing
 
 Open the [source-follower buffer schematic in RNL Viewer](https://rich-netlist.github.io/rnl/viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDestinySky1%2FOPAMP__SKILL%2Fmain%2Ftopologies%2Fsecond_stage%2Fschematics%2Fsource_follower_buffer.sp). The source is a generic reference cell, not a PDK-sized implementation.
+
+## SVG schematic preview
+
+![NMOS source-follower buffer schematic](schematics/source_follower_buffer.svg)
