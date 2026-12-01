@@ -10,7 +10,7 @@ copy_svg() {
     echo "Missing or empty rendered SVG: $SRC/$source" >&2
     exit 1
   fi
-  install -D "$SRC/$source" "$DEST/$target"
+  install -m 0644 -D "$SRC/$source" "$DEST/$target"
 }
 
 copy_svg "topologies/first_stage/schematics/telescopic_ota.telescopic_ota.svg" "first_stage/telescopic_ota.svg"
