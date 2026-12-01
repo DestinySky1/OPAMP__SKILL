@@ -26,4 +26,5 @@ for file in "${files[@]}"; do
   "$RNL_BIN" render "$solved" -o "$OUT/svg/$subdir"
 done
 
+find "$OUT/svg" -type f -name '*.svg' -size -200c -delete
 echo "RNL check/solve/render complete. SVG output: $OUT/svg"

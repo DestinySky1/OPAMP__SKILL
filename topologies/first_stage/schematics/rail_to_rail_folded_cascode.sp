@@ -47,7 +47,7 @@ M13N s2 vbias_sink vss vss nch W=4u L=1u
 *   %fold_p_right = #M2P(source) #M9N(cascode) @AS $CASCODE;
 *   %left_sink = {#M10N #M12N} @AS $BRANCH;
 *   %right_sink = {#M11N #M13N} @AS $BRANCH;
-*   {%rr_input %left_sink %right_sink} @ORDER("left-to-right");
+*   {%fold_n_left %fold_p_left %rr_input %fold_n_right %fold_p_right %left_sink %right_sink} @ORDER("left-to-right");
 *   #M1N:d @CURRENT("in"); #M1N:s @CURRENT("out");
 *   #M2N:d @CURRENT("in"); #M2N:s @CURRENT("out");
 *   #M5N:d @CURRENT("in"); #M5N:s @CURRENT("out");

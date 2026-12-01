@@ -30,7 +30,7 @@ M13 s2 vbias_sink vss vss nch W=4u L=1u
 *   %fold_right = #M2(source) #M9(cascode) #M4(bias) @AS $FOLDED_CASCODE;
 *   %left_sink = {#M10 #M12} @AS $BRANCH;
 *   %right_sink = {#M11 #M13} @AS $BRANCH;
-*   {%left_sink %dp::position %right_sink} @ORDER("left-to-right");
+*   {%fold_left %left_sink %dp %fold_right %right_sink} @ORDER("left-to-right");
 *   #M3:s @CURRENT("in"); #M3:d @CURRENT("out");
 *   #M8:s @CURRENT("in"); #M8:d @CURRENT("out");
 *   #M1:d @CURRENT("in"); #M1:s @CURRENT("out");

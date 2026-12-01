@@ -37,16 +37,28 @@ Every RNL source file begins with:
 * @RNL(type="header") { @VERSION("0.4"); @USE-PACKAGE(name="rnl-std-all", version="0.4");}
 ```
 
-RNL records are whole-line SPICE comments beginning in column 1 with `* @RNL` or `* `. Do not indent the comment marker. Keep all real electrical connections in the SPICE statements.
+RNL records are whole-line SPICE comments beginning in column 1 with `* @RNL` or `* `. Keep all real electrical connections in SPICE statements.
 
-Common structures already used in this repository:
+Common structures used in this repository:
 - `$DIFFERENTIAL_PAIR_N`, `$DIFFERENTIAL_PAIR_P`;
+- `$COMPLEMENTARY_DIFFERENTIAL_PAIR` for an upper PMOS and lower NMOS rail-to-rail input pair on the same inputs;
+- `$FOLDED_CASCODE` and `$CASCODE` for source/cascode/bias current paths;
 - `$CURRENT_MIRROR_N`, `$CURRENT_MIRROR_P`;
 - `$BRANCH`, `$COMMON_SOURCE_AMPLIFIER`;
 - `$SUPPLY_NET_SET`, `$GROUND_NET_SET`, `$BIAS_NET_SET`;
-- `$PORT_LIST`, `@SELECT-NET`, `@ROUTE-NET`, `@ORDER`.
+- `$PORT_LIST`, `@SELECT-NET`, `@ROUTE-NET`, `@ORDER`, `@CURRENT`.
 
 Only use definitions confirmed in the standard package reference. Never invent package symbols or semantic definitions.
+
+## Drawing rules used here
+
+1. Group each differential pair and each real series DC branch.
+2. Use `$COMPLEMENTARY_DIFFERENTIAL_PAIR` for complementary input pairs; do not merely place two unrelated pairs next to each other.
+3. Use `$FOLDED_CASCODE` when the source device, common-gate folding transistor and bias device share the folding node.
+4. Order functional structures from left to right; avoid ordering every transistor individually.
+5. Annotate `@CURRENT("in")` and `@CURRENT("out")` only after deriving the actual static current direction from the SPICE connectivity.
+6. Route main signal nets; let the standard fill provide supply, ground and bias symbols/labels.
+7. Inspect the SVG after solving. RNL check passing does not guarantee that the drawing is aesthetically or electrically correct.
 
 ## Validation workflow
 
@@ -60,12 +72,7 @@ rnl check build/solved/circuit.sp
 rnl render build/solved/circuit.sp -o build/svg
 ```
 
-Fix all errors, structural violations and warnings before marking a source as `rnl-checked`. Inspect rendered SVGs for:
-- correct signal flow and device orientation;
-- matched devices side by side;
-- supply rails and bias nets;
-- legible port names;
-- no misleading crossings or floating pins.
+Fix all errors, structural violations and warnings before marking a source as `rnl-checked`. Inspect rendered SVGs for correct signal flow, device orientation, matched-device symmetry, supply rails, bias labels, port placement and wire crossings.
 
 ## Status separation
 

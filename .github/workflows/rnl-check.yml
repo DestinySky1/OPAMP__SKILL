@@ -67,6 +67,14 @@ jobs:
             "$RNL_BIN" render "$solved" -o "$svgdir"
             echo "::endgroup::"
           done
+          # RNL renders an empty SVG for the empty file-level container as well as
+          # the populated subcircuit drawing. Keep only populated circuit drawings.
+          find build/rnl-svg -type f -name '*.svg' -size -200c -delete
+          svg_count="$(find build/rnl-svg -type f -name '*.svg' | wc -l)"
+          if [ "$svg_count" -lt "${#files[@]}" ]; then
+            echo "Expected at least one populated SVG per schematic; got $svg_count for ${#files[@]} source files."
+            exit 1
+          fi
 
       - name: Upload rendered schematics
         uses: actions/upload-artifact@v4

@@ -4,7 +4,7 @@ This directory documents the schematic convention and indexes every RNL source f
 
 ## How to open a drawing
 
-Each link opens the corresponding GitHub raw SPICE/RNL file in the [RNL Web Viewer](https://rich-netlist.github.io/rnl/viewer/). The Viewer supports RNL 0.4 and can show the netlist, schematic, diagnostics and hierarchy together.
+Each link opens the corresponding GitHub raw SPICE/RNL file in the [RNL Web Viewer](https://rich-netlist.github.io/rnl/viewer/). The Viewer supports RNL 0.4 and can show the schematic, netlist, hierarchy and diagnostics together.
 
 ## First-stage topologies
 
@@ -34,9 +34,9 @@ Each link opens the corresponding GitHub raw SPICE/RNL file in the [RNL Web View
 
 ## Source of truth and status
 
-- The SPICE device lines define electrical connectivity. RNL comments define drawing structure, symbol choice, layout constraints and wire routing.
+- SPICE device lines define electrical connectivity. RNL comments define drawing structure, symbol choice, layout constraints and wire routing.
 - A diagram is not an electrical proof. Placeholder Level-1 models and W/L values are only to render a topology; they are not PDK sizing.
-- The CMFB SC file is a sampled common-mode sensing/charge-sharing front-end with an idealized error interface; it is not a full clocked CMFB loop.
+- The CMFB SC file is a sampled common-mode sensing/charge-sharing front end with an idealized error interface; it is not a full clocked CMFB loop.
 - The Class-AB replica file is the matched output-device branch with a current-sense source. The error amplifier and floating-level-shift servo are external.
 - A schematic is `rnl-checked` only after `rnl check` has run without errors/violations. It is `rnl-rendered` only after solve and SVG export. Neither state means PDK electrical validation.
 
@@ -52,4 +52,4 @@ rnl check build/rnl-solved/telescopic_ota.sp
 rnl render build/rnl-solved/telescopic_ota.sp -o build/rnl-svg
 ```
 
-The workflow in `.github/workflows/rnl-check.yml` performs the same checks and uploads rendered SVGs as a CI artifact.
+The workflow in `.github/workflows/rnl-check.yml` performs the same checks and uploads populated circuit-level SVGs as a CI artifact.

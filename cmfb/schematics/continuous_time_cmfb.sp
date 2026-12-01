@@ -19,7 +19,7 @@ M5 tail vbias_tail vss vss nch W=4u L=1u
 *   &vbias_tail @ADD-TO $BIAS_NET_SET;
 *   %dp = #M1(left) #M2(right) #M5(tail) @AS $DIFFERENTIAL_PAIR_N;
 *   %mirror = #M3(ref) #M4(out) @AS $CURRENT_MIRROR_P;
-*   {%dp::position %mirror} @ORDER("left-to-right");
+*   {%dp %mirror} @ORDER("left-to-right");
 *   #M1:d @CURRENT("in"); #M1:s @CURRENT("out");
 *   #M2:d @CURRENT("in"); #M2:s @CURRENT("out");
 *   #M5:d @CURRENT("in"); #M5:s @CURRENT("out");
